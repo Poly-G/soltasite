@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-examples'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-11-30',
     },
     {
       url: canonicalUrl('/actor-website-cost'),
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/best-website-builder-for-actors'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-11-30',
     },
     {
       url: canonicalUrl('/what-casting-directors-need-from-actor-website'),
