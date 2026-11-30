@@ -75,7 +75,7 @@ export default function ActorWebsiteExamplesPage() {
                 <div className="cap">Real client site · Seeking representation</div>
                 <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>Keshia Sophia Jean</h2>
                 <p className="p">Actor · Independent film · Los Angeles and Las Vegas</p>
-                <p className="p">Keshia pairs her name with one headshot at the top. An agent can go straight to her reel, then open the gallery to compare four headshot looks before downloading her resume.</p>
+                <p className="p">Keshia pairs her name with one headshot at the top. An agent can go straight to her reel, then open the gallery to compare four headshot looks before opening her full resume on Actors Access.</p>
                 <Link className="link" href="/examples/keshia-sophia-jean" target="_blank" rel="noopener noreferrer">View the site <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </article>
