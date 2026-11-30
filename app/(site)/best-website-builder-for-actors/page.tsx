@@ -7,36 +7,36 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/best-website-builder-for-actors',
-  title: 'Best Website Builder for Actors: 4 Good Options | Solta Site',
+  title: 'Best Website Builder for Actors: Wix, Squarespace, Carrd and Web For Actors | Solta Site',
   description: 'Compare Web For Actors, Squarespace, Wix and Carrd for actor websites. See which builder fits a simple portfolio, a polished brand site, extra business features, or a one-page setup.',
   index: true,
 });
 
 const rows = [
-  ['Web For Actors', 'Actor-specific website', 'Actors who want credits, headshots and reels handled in an actor-focused system', 'Most specialized'],
-  ['Squarespace', 'General website builder', 'Actors who want a polished visual portfolio and simple editing', 'Best polished DIY default'],
-  ['Wix', 'General website builder', 'Actors who want more layout freedom or extra site features', 'Best for flexibility'],
-  ['Carrd', 'One-page website builder', 'Actors who need a simple one-page portfolio or temporary professional site', 'Best lightweight option'],
+  ['Web For Actors', 'Actor-specific website', 'Actors who want credits, headshots and reels handled in an actor-focused system', 'Check an imported credit against your current résumé.'],
+  ['Squarespace', 'General website builder', 'Actors who want a polished visual portfolio and simple editing', 'Create a project page with a clip, role and production still.'],
+  ['Wix', 'General website builder', 'Actors who want more layout freedom or extra site features', 'Open the acting template on a phone and find the reel and booking link.'],
+  ['Carrd', 'One-page website builder', 'Actors who need a simple one-page portfolio or temporary professional site', 'Fit your reel, résumé and agent contact on a single page.'],
 ];
 
 export default function BestWebsiteBuilderForActorsPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Best Website Builder for Actors: 4 Good Options',
+    headline: 'Best Website Builder for Actors: Wix, Squarespace, Carrd and Web For Actors',
     description: 'A practical comparison of Web For Actors, Squarespace, Wix and Carrd for actor websites.',
     mainEntityOfPage: `${siteConfig.origin}/best-website-builder-for-actors`,
     publisher: { '@id': `${siteConfig.origin}/#organization` },
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-04',
-    dateModified: '2026-11-04',
+    dateModified: '2026-11-30',
     citation: [
-      'https://www.actorsatlanta.com/',
-      'https://www.actorsatlanta.com/premium',
-      'https://www.squarespace.com/websites/create-a-portfolio',
-      'https://www.wix.com/website/templates/html/portfolio-cv/personal',
-      'https://themakingof.carrd.co/',
+      'https://www.webforactors.com/',
+      'https://www.webforactors.com/plans',
+      'https://support.squarespace.com/hc/en-us/articles/210295778-Building-a-portfolio-site',
+      'https://www.wix.com/website-template/view/html/2312',
+      'https://carrd.co/pro',
     ],
   };
 
@@ -49,15 +49,15 @@ export default function BestWebsiteBuilderForActorsPage() {
           <div style={{ maxWidth: '930px' }}>
             <div className="eyebrow">Actor website builder comparison</div>
             <h1>What is the best website builder for actors?</h1>
-            <p className="lead">There is no single winner for every actor. The best choice depends on whether you want an actor-specific system, a polished DIY portfolio, more business features, or the simplest possible one-page site.</p>
+            <p className="lead">If you have a headshot, one reel and a résumé link, try Carrd. If you update credits after each booking, start with Web For Actors. Choose Squarespace to give individual projects their own pages, or try Wix if you also teach and want students to book a class.</p>
           </div>
         </section>
 
         <section className="wrap sec" style={{ paddingTop: 0 }}>
           <div className="card pad dark" style={{ maxWidth: '940px' }}>
             <div className="cap">The short answer</div>
-            <h2 style={{ paddingTop: '10px' }}>Choose the builder by the job your site needs to do.</h2>
-            <p className="p">For a pure actor site, Web For Actors is the most specialized option. Squarespace is the strongest polished general-purpose DIY choice. Wix makes more sense when the site also needs broader business features. Carrd is useful when one simple page is genuinely enough.</p>
+            <h2 style={{ paddingTop: '10px' }}>What will you need to update after your next booking?</h2>
+            <p className="p">Before you pay, try adding one new credit, replacing a headshot and opening your reel on a phone. Then check what it costs to use your own domain after the first year. Solta Site builds actor portfolios for a fee. We compared the four DIY options below using the providers’ published features.</p>
           </div>
         </section>
 
@@ -68,7 +68,7 @@ export default function BestWebsiteBuilderForActorsPage() {
             <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '820px', marginTop: '30px' }}>
               <thead>
                 <tr>
-                  {['Builder', 'Type', 'Best for', 'Our take'].map((heading) => (
+                  {['Builder', 'Type', 'Best for', 'Try this before choosing'].map((heading) => (
                     <th key={heading} style={{ textAlign: 'left', padding: '16px 14px', borderBottom: '1px solid var(--line)' }}>{heading}</th>
                   ))}
                 </tr>
@@ -89,7 +89,7 @@ export default function BestWebsiteBuilderForActorsPage() {
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">Best specialized builder</div>
               <h2 style={{ paddingTop: '10px' }}>Web For Actors</h2>
-              <p className="lead">Web For Actors is built specifically around actor materials rather than adapting a generic portfolio system. Its free setup can import credits, headshots and reels, while paid plans add a custom domain and email.</p>
+              <p className="lead">Web For Actors is built specifically around actor materials rather than adapting a generic portfolio system. Its free setup can import credits, headshots and reels, and a paid plan lets you use your own domain. Check the plan details if you also need an email address.</p>
               <div className="cols2" style={{ marginTop: '34px' }}>
                 <div className="card pad">
                   <h3>Why it fits actors</h3>
@@ -146,7 +146,7 @@ export default function BestWebsiteBuilderForActorsPage() {
           <div style={{ maxWidth: '980px' }}>
             <div className="cap">Best lightweight one-page option</div>
             <h2 style={{ paddingTop: '10px' }}>Carrd</h2>
-            <p className="lead">Carrd is designed for simple responsive one-page sites. That can be enough for a newer actor who wants one clean page with a headshot, reel, resume link and contact route without building a larger website.</p>
+            <p className="lead">Carrd is designed for responsive one-page sites. Its Pro Standard plan supports custom domains and contact forms. That can be enough for a newer actor who wants one clean page with a headshot, reel, resume link and contact route without building a larger website.</p>
             <div className="cols2" style={{ marginTop: '34px' }}>
               <div className="card pad">
                 <h3>Why it works</h3>
@@ -164,7 +164,7 @@ export default function BestWebsiteBuilderForActorsPage() {
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">What should decide it?</div>
-              <h2 style={{ paddingTop: '10px' }}>Do not choose by template count. Choose by maintenance.</h2>
+              <h2 style={{ paddingTop: '10px' }}>Four questions to ask before you pay</h2>
               <div style={{ display: 'grid', gap: '20px', marginTop: '30px' }}>
                 <div><h3>How often will you update credits?</h3><p className="p">If credits and reels change frequently, an actor-specific system or easy editor matters more than having hundreds of design options.</p></div>
                 <div><h3>Does the site have another job?</h3><p className="p">If you also teach, direct, sell or take bookings, a general builder becomes more useful.</p></div>
@@ -178,8 +178,8 @@ export default function BestWebsiteBuilderForActorsPage() {
         <section className="wrap sec">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">The non-builder option</div>
-            <h2 style={{ paddingTop: '10px' }}>If you do not want to build it, do not buy a builder.</h2>
-            <p className="lead">Solta Site is not a DIY website builder. You send the headshots, reel, resume, credits and contact information; we design and build the actor website around those materials for $499 once.</p>
+            <h2 style={{ paddingTop: '10px' }}>What if you want someone to build your actor website?</h2>
+            <p className="lead">Solta Site charges $499 once to design and build your actor website. For an example, open <Link href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s portfolio</Link> on your phone. Play her reel, browse her headshots and follow the link to her full résumé on Actors Access. Use those same tasks when you preview a DIY template.</p>
             <div className="ctas" style={{ paddingTop: '24px' }}>
               <Link className="link" href="/actor-website-builder">Compare DIY vs done-for-you <span className="ar" aria-hidden="true">→</span></Link>
               <Link className="link" href="/actor-website-examples">See actor website examples <span className="ar" aria-hidden="true">→</span></Link>
@@ -189,12 +189,12 @@ export default function BestWebsiteBuilderForActorsPage() {
           </div>
         </section>
 
-        <SourceList reviewed="November 4, 2026" sources={[
-          { name: 'Web For Actors', href: 'https://www.actorsatlanta.com/', note: 'Actor-specific website builder that imports credits, headshots and reels and offers a free starter site.' },
-          { name: 'Web For Actors premium plans', href: 'https://www.actorsatlanta.com/premium', note: 'Documents custom-domain, email and paid-plan features.' },
-          { name: 'Squarespace portfolio websites', href: 'https://www.squarespace.com/websites/create-a-portfolio', note: 'Squarespace documents portfolio layouts, drag-and-drop editing, custom domains and contact forms.' },
-          { name: 'Wix personal website templates', href: 'https://www.wix.com/website/templates/html/portfolio-cv/personal', note: 'Wix includes an Acting Resume template for actors, performers and models with video, gallery and contact features.' },
-          { name: 'Carrd: The Making Of', href: 'https://themakingof.carrd.co/', note: 'Carrd describes itself as a platform for simple, responsive, one-page sites.' },
+        <SourceList reviewed="November 30, 2026" sources={[
+          { name: 'Web For Actors', href: 'https://www.webforactors.com/', note: 'Actor-specific website builder that imports credits, headshots and reels and offers a free starter site.' },
+          { name: 'Web For Actors premium plans', href: 'https://www.webforactors.com/plans', note: 'Documents custom-domain, email and paid-plan features.' },
+          { name: 'Squarespace portfolio websites', href: 'https://support.squarespace.com/hc/en-us/articles/210295778-Building-a-portfolio-site', note: 'Squarespace explains how to organize projects and images in a portfolio.' },
+          { name: 'Wix personal website templates', href: 'https://www.wix.com/website-template/view/html/2312', note: 'Wix includes an Acting Resume template for actors, performers and models with video, gallery and contact features.' },
+          { name: 'Carrd Pro features', href: 'https://carrd.co/pro', note: 'Carrd lists custom domain and form support by plan.' },
         ]} />
 
         <section className="wrap sec" style={{ paddingTop: 0 }}>
