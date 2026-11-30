@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import Link from 'next/link';
 import { siteConfig } from '@/lib/site-config';
 
@@ -8,7 +9,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
 export function SiteHeader({ mode = 'landing' }: { mode?: 'landing' | 'checkout' | 'materials' | 'simple' }) {
   return <header className="nav wrap">
     <div className="l"><Logo /><span className="cap">For actors</span></div>
-    {mode === 'landing' ? <Link className="btn sm" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link> : null}
+    {mode === 'landing' ? <ProjectLink className="btn sm" /> : null}
     {mode === 'checkout' ? <span className="cap">Secure checkout by Stripe</span> : null}
     {mode === 'materials' ? <span className="cap max-[600px]:max-w-44 max-[600px]:text-right">Step 2 of 2 · Your materials</span> : null}
   </header>;
@@ -21,5 +22,5 @@ export function SiteFooter({ compact = false }: { compact?: boolean }) {
 }
 
 export function StickyStart() {
-  return <div className="sticky"><Link className="btn full" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link></div>;
+  return <div className="sticky"><ProjectLink className="btn full" /></div>;
 }
