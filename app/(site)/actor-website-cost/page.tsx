@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
@@ -117,7 +118,7 @@ export default function ActorWebsiteCostPage() {
               <p className="lead">Send us your materials. We build it around you and put it live on your domain.</p>
               <p className="p">Want the full service details first? <Link href="/actor-website-design">See our actor website design service →</Link></p>
               <div className="ctas">
-                <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+                <ProjectLink />
                 <Link className="link" href="/actor-website-examples">See actor website examples <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </div>
