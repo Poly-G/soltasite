@@ -1,4 +1,6 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
 import { createPageMetadata } from '@/lib/seo';
@@ -28,70 +30,34 @@ export default function ActorWebsiteDesignPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
       <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Actor website design</div>
-            <h1>Actor websites, designed around the performer.</h1>
-            <p className="lead">Your headshot, reel, resume, credits and contact information on your own domain. We design and build the site for you. $499 once.</p>
-            <p className="p">Comparing DIY tools first? <Link href="/actor-website-builder">See actor website builders vs done-for-you design →</Link></p>
-            <p className="p">Need the search side too? <Link href="/actor-seo">See our SEO for actors guide →</Link></p>
-            <p className="p">Using a link-in-bio page today? <Link href="/actor-website-vs-linktree">Compare an actor website vs Linktree →</Link></p>
-            <div className="ctas" style={{ paddingTop: '24px' }}>
-              <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-website-examples">See actor website examples <span className="ar" aria-hidden="true">→</span></Link>
-            </div>
-          </div>
-        </section>
-
         <section className="band">
-          <div className="wrap sec">
-            <div style={{ maxWidth: '960px' }}>
-              <div className="cap">What we design around</div>
-              <h2 style={{ paddingTop: '10px' }}>The site should make your work easier to see, not harder.</h2>
-              <div className="cols2" style={{ marginTop: '36px' }}>
-                <div className="card pad">
-                  <h3>Your current headshot</h3>
-                  <p className="p">The first impression should be the performer, not a logo, splash screen or generic template graphic.</p>
-                </div>
-                <div className="card pad">
-                  <h3>Your reel</h3>
-                  <p className="p">The reel gets a clear route near the top of the site so a visitor can watch your work without searching for it.</p>
-                </div>
-                <div className="card pad">
-                  <h3>Your credits and resume</h3>
-                  <p className="p">Important credits are easy to scan, with a downloadable resume when someone needs the full version.</p>
-                </div>
-                <div className="card pad">
-                  <h3>Your representation or contact route</h3>
-                  <p className="p">We show the right professional contact information without forcing you to publish private personal details.</p>
-                </div>
-              </div>
+          <div className="wrap sec cols2" style={{ alignItems: 'center', gap: 'clamp(24px, 4vw, 60px)' }}>
+            <div>
+              <h1 style={{ fontSize: 'clamp(40px, 5vw, 66px)' }}>An actor website built for you. <span className="mark">$499 once.</span></h1>
+              <p className="lead" style={{ marginBlock: '20px' }}>Send Solta Site your headshots, reel link, résumé, credits and preferred contact details. We design your portfolio, build it and connect it to your domain. Hosting is included.</p>
+              <ProjectLink />
             </div>
+            <figure style={{ margin: 0 }}>
+              <Image src="/assets/img/keshia-sophia-jean-desktop-hero.jpg" alt="Keshia Sophia Jean’s portfolio homepage with her headshot and handwritten name" width={2880} height={1800} sizes="(max-width: 860px) 92vw, 510px" style={{ width: '100%', height: 'auto', borderRadius: '16px' }} />
+              <figcaption style={{ marginTop: '12px' }}><Link className="link" href="/examples/keshia-sophia-jean">Open Keshia Sophia Jean’s portfolio →</Link><p className="p">See her reel, four headshot looks and Actors Access résumé on a real client site.</p></figcaption>
+            </figure>
           </div>
         </section>
 
         <section className="wrap sec">
-          <div style={{ maxWidth: '940px' }}>
-            <div className="cap">Designed for phones first</div>
-            <h2 style={{ paddingTop: '10px' }}>Because that is where someone may open it.</h2>
-            <p className="lead">An actor site should work when someone is moving quickly between meetings, auditions or sets. Headshots should load cleanly, the reel should be easy to tap, text should be readable without zooming, and contact information should not require digging through menus.</p>
-          </div>
-        </section>
-
-        <section className="band">
-          <div className="wrap sec">
+          <div>
             <div style={{ maxWidth: '960px' }}>
               <div className="cap">What you get</div>
-              <h2 style={{ paddingTop: '10px' }}>A done-for-you actor website, not a DIY subscription.</h2>
+              <h2 style={{ paddingTop: '10px' }}>What does the $499 cover?</h2>
               <div className="cols2" style={{ marginTop: '36px' }}>
-                <div className="card pad dark">
+                <div className="card pad" style={{ background: 'var(--soft)' }}>
                   <div className="cap">One-time</div>
                   <h3>$499</h3>
                   <p className="p">You pay once for the build. Hosting is included, with no monthly hosting fee from Solta Site.</p>
                 </div>
                 <div className="card pad">
                   <h3>Your own domain</h3>
-                  <p className="p">The domain stays in your name. Already have one? We connect it. Need one? We help you get it set up.</p>
+                  <p className="p">You own the domain and pay its registration and renewal separately. If you already own one, we connect it. If you need one, we help you set it up.</p>
                 </div>
                 <div className="card pad">
                   <h3>Two rounds of changes</h3>
@@ -99,7 +65,7 @@ export default function ActorWebsiteDesignPage() {
                 </div>
                 <div className="card pad">
                   <h3>Two updates a year included</h3>
-                  <p className="p">New headshots, a new reel or a representation change should not require rebuilding the site from scratch.</p>
+                  <p className="p">Email contact@soltasite.com when you have new headshots, a reel or a representation change. Two updates a year are included. Additional updates are $29 each.</p>
                 </div>
               </div>
             </div>
@@ -128,7 +94,7 @@ export default function ActorWebsiteDesignPage() {
                 <h3>DIY builder</h3>
                 <p className="p">You choose the template, crop images, build pages, connect the domain, test mobile layouts and keep paying the platform while the site is live.</p>
               </div>
-              <div className="card pad dark">
+              <div className="card pad" style={{ background: 'var(--soft)' }}>
                 <h3>Solta Site</h3>
                 <p className="p">You send the materials. We make the design decisions, build the site, connect the domain and get it live.</p>
               </div>
@@ -144,10 +110,10 @@ export default function ActorWebsiteDesignPage() {
           <div className="close">
             <div className="circ"></div>
             <div className="in">
-              <h2>Your materials. Your name. Your site.</h2>
+              <h2>Ready to put your work online?</h2>
               <p className="lead">Built for you and live on your domain in 5 business days after we have your materials.</p>
               <div className="ctas">
-                <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+                <ProjectLink />
                 <Link className="link" href="/actor-website-examples">See the examples <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
@@ -195,7 +196,7 @@ export default function ActorWebsiteVsLinktreePage() {
               <h2>Want the professional destination without building it yourself?</h2>
               <p className="lead">Solta Site builds your actor website around your headshots, reel, resume, credits and contact, puts it on your domain and includes hosting for $499 once.</p>
               <div className="ctas">
-                <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+                <ProjectLink />
                 <Link className="link" href="/actor-website-design">See the service details <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </div>

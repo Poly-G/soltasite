@@ -10,7 +10,7 @@ export const metadata: Metadata = createPageMetadata({
   title: "Start Your Actor Website · $499 | Solta Site",
   description: process.env.SOLTASITE_COMMERCE_ENABLED === "true"
     ? "Pay once, then send your headshots, reel link and resume. Your review link arrives within 3 business days."
-    : `Online checkout isn’t open yet. Contact ${siteConfig.name} at ${siteConfig.contactEmail} with questions about your actor website.`,
+    : `Ask about a $499 actor website. Contact ${siteConfig.name} at ${siteConfig.contactEmail} with questions about your actor website.`,
   index: false,
 });
 
@@ -19,8 +19,8 @@ export default function Page() {
    return <><SiteHeader mode="simple" /><main className="wrap min-h-[60vh] py-20" id="main">
      <div className="form-head max-w-[760px]">
        <div className="cap" style={{ fontWeight: 600 }}>Solta Site</div>
-       <h1>Online checkout isn’t open yet.</h1>
-       <p className="lead">Email <a href={`mailto:${siteConfig.contactEmail}`} className="underline">{siteConfig.contactEmail}</a> with any questions about your actor website.</p>
+       <h1>Inquire about a $499 actor website</h1>
+       <p className="lead">Tell us your stage name, what you’d like on your site and whether you already own a domain. Email <a href={`mailto:${siteConfig.contactEmail}?subject=Actor%20website%20inquiry`} className="link">{siteConfig.contactEmail}</a>.</p>
        <Link className="btn self-start" href="/">Back to Solta Site <span aria-hidden="true">→</span></Link>
      </div>
    </main><SiteFooter compact /></>;

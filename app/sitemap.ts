@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/what-to-put-on-an-actor-website'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-11-30',
     },
     {
       url: canonicalUrl('/do-actors-need-a-website'),
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-design'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-11-30',
     },
     {
       url: canonicalUrl('/actor-website-builder'),

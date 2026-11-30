@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
@@ -46,7 +47,7 @@ export default function ActorWebsiteChecklistPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-11-04',
+    dateModified: '2026-11-30',
     citation: ["https://actorsaccess.com/","https://support.castingnetworks.com/en/articles/11240193","https://help.imdb.com/article/imdbpro/industry-research/name-title-company-pages-faq/GLY9HY48QGA9F5QC"],
   };
 
@@ -143,6 +144,19 @@ export default function ActorWebsiteChecklistPage() {
           </div>
         </section>
 
+        <section className="band" id="five-minute-portfolio-check">
+          <div className="wrap sec">
+            <h2>A five-minute portfolio check for acting class</h2>
+            <p className="lead" style={{ marginBlock: '16px' }}>Trade phones with a classmate, open each other’s portfolio, and try the following without asking the actor where to tap.</p>
+            <ol style={{ listStyle: 'decimal', paddingLeft: '1.5em', lineHeight: 1.7 }}>
+              <li><strong>First minute.</strong> Find the actor’s name and current headshot. Is this the person you expected?</li>
+              <li><strong>Next two minutes.</strong> Play one scene, then find one credit. Name the production and the role.</li>
+              <li><strong>Fourth minute.</strong> Find the contact you would use for a casting inquiry. Stop before sending anything.</li>
+              <li><strong>Last minute.</strong> Show your partner the first place you got stuck. Choose one change and try that step again.</li>
+            </ol>
+          </div>
+        </section>
+
         <SourceList reviewed="November 1, 2026" sources={[
           { name: 'Actors Access', href: 'https://actorsaccess.com/', note: 'Profiles center headshots, résumé and performance media.' },
           { name: 'Casting Networks: viewing a talent profile', href: 'https://support.castingnetworks.com/en/articles/11240193', note: 'Talent profiles surface photos, credits, reels and related assets.' },
@@ -155,7 +169,7 @@ export default function ActorWebsiteChecklistPage() {
               <h2>Send us the material. We organize it into the site.</h2>
               <p className="lead">Solta Site builds the actor website for you, puts it on your own domain, and includes hosting for $499 once.</p>
               <div className="ctas">
-                <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+                <ProjectLink />
                 <Link className="link" href="/">See what is included <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </div>
