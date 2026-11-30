@@ -7,8 +7,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-examples',
-  title: 'Actor Website Examples: 3 Styles That Put Your Work First | Solta Site',
-  description: 'See one real client actor website plus two fictional design examples, with practical notes on layout, reels, headshots, resumes and contact.',
+  title: '3 Actor Website Examples for Film, Commercials and Theatre | Solta Site',
+  description: 'Explore a working film actor’s portfolio and two demo sites for commercial and theatre actors. Compare how each presents headshots, reels, credits and contact details.',
   index: true,
 });
 
@@ -48,9 +48,8 @@ export default function ActorWebsiteExamplesPage() {
       <main id="main">
         <section className="wrap sec" style={{ paddingTop: '72px' }}>
           <div style={{ maxWidth: '860px' }}>
-            <div className="eyebrow">Actor website examples</div>
-            <h1>Three actor websites. Three completely different reads.</h1>
-            <p className="lead">The best actor website is not the one with the most pages. It is the one that makes your current headshot, reel, resume, credits and contact information obvious in seconds.</p>
+            <h1>3 actor website examples for film, commercial and theatre work</h1>
+            <p className="lead">Start with Keshia Sophia Jean’s portfolio to see how an independent film actor presents her reel while seeking representation. Then explore two demo sites: Maya’s for comedy and commercial work, and Devon’s for stage and screen.</p>
           </div>
         </section>
 
@@ -76,7 +75,7 @@ export default function ActorWebsiteExamplesPage() {
                 <div className="cap">Real client site · Seeking representation</div>
                 <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>Keshia Sophia Jean</h2>
                 <p className="p">Actor · Independent film · Los Angeles and Las Vegas</p>
-                <p className="p">Deep darkroom brown, a handwritten name treatment, reel up top, four headshot looks, full resume and contact for agents and casting.</p>
+                <p className="p">Keshia pairs her name with one headshot at the top. An agent can go straight to her reel, then open the gallery to compare four headshot looks before downloading her resume.</p>
                 <Link className="link" href="/examples/keshia-sophia-jean" target="_blank" rel="noopener noreferrer">View the site <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </article>
@@ -107,8 +106,8 @@ export default function ActorWebsiteExamplesPage() {
           <div className="wrap sec">
             <div style={{ maxWidth: '900px' }}>
               <div className="cap">What these examples have in common</div>
-              <h2 style={{ paddingTop: '10px' }}>Different visual directions. The same core job.</h2>
-              <p className="lead">Each example makes the actor easy to recognize, puts the reel or work near the top, and gives a clear route to credits and professional contact information. The visual system changes around the performer; the essentials do not.</p>
+              <h2 style={{ paddingTop: '10px' }}>What to borrow for your own actor website</h2>
+              <p className="lead">Try each example on your phone. From the opening screen, find a clip, look up one credit and see who handles inquiries. Repeat those three steps on your own portfolio. If someone has to open your resume just to find your email, give contact its own link.</p>
               <div className="ctas" style={{ paddingTop: '18px' }}>
                 <Link className="link" href="/what-to-put-on-an-actor-website">See the full actor website checklist <span className="ar" aria-hidden="true">→</span></Link>
                 <Link className="link" href="/actor-website-cost">See what actor websites cost <span className="ar" aria-hidden="true">→</span></Link>
@@ -123,8 +122,8 @@ export default function ActorWebsiteExamplesPage() {
         <section className="wrap sec">
           <div style={{ maxWidth: '900px' }}>
             <div className="cap">Choosing a direction</div>
-            <h2 style={{ paddingTop: '10px' }}>Match the design to the work, not a template trend.</h2>
-            <p className="lead">A dramatic film actor can use a darker cinematic page. A commercial performer can go brighter and more personality-forward. A theatre actor may need more space for credits and training. The structure can stay simple while the visual read changes completely.</p>
+            <h2 style={{ paddingTop: '10px' }}>Which layout fits your acting portfolio?</h2>
+            <p className="lead">If you’re submitting for screen roles, put a clip near your headshot so someone who recognizes you can watch you act. For theatre submissions, leave room to scan roles, productions and venues. If you work across both, give your reel and stage credits separate links near the top.</p>
             <p className="p">That is how Solta Site works: you send the materials, we build the site around the performer, and it goes live on your domain. You do not spend a weekend learning a website builder.</p>
             <p className="p">Looking for the service itself? <Link href="/actor-website-design">See our actor website design service →</Link></p>
             <p className="p">Want the site to support name-based search too? <Link href="/actor-seo">Read the SEO for actors guide →</Link></p>
