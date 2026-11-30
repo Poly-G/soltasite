@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import styles from './comparison.module.css';
@@ -114,7 +115,7 @@ export default function BestWebsiteBuilderForActorsPage() {
               <h2>Prefer to have your site built for you?</h2>
               <p>Solta Site builds your actor website for $499 once, with hosting included. See how Keshia Sophia Jean brings her reel, four headshot looks and Actors Access résumé together on one site.</p>
               <div className={styles.actions}>
-                <Link className="btn" href="/start">Start your site · $499 →</Link>
+                <ProjectLink />
                 <Link className="link" href="/actor-website-design">See the service details →</Link>
               </div>
             </div>
