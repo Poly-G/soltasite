@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
@@ -150,7 +151,7 @@ export default function DoActorsNeedAWebsitePage() {
               <h2>Ready for a site, but not interested in becoming a web designer?</h2>
               <p className="lead">Send us your materials. Solta Site builds the actor website for you and puts it live on your domain for $499 once.</p>
               <div className="ctas">
-                <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+                <ProjectLink />
                 <Link className="link" href="/">See what is included <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </div>
