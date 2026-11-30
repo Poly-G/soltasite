@@ -1,3 +1,4 @@
+import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -128,7 +129,7 @@ export default function ActorWebsiteExamplesPage() {
             <p className="p">Looking for the service itself? <Link href="/actor-website-design">See our actor website design service →</Link></p>
             <p className="p">Want the site to support name-based search too? <Link href="/actor-seo">Read the SEO for actors guide →</Link></p>
             <div className="ctas" style={{ paddingTop: '24px' }}>
-              <Link className="btn" href="/start">Start your site · $499 <span className="ar" aria-hidden="true">→</span></Link>
+              <ProjectLink />
               <Link className="link" href="/">See what is included <span className="ar" aria-hidden="true">→</span></Link>
             </div>
           </div>
