@@ -1,0 +1,30 @@
+.hero, .package {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  padding-block: clamp(40px, 6vw, 84px);
+}
+.page h1 { font-size: clamp(44px, 5vw, 72px); max-width: 13ch; text-wrap: balance; }
+.page h2 { font-size: clamp(32px, 3.7vw, 50px); text-wrap: balance; }
+.lead { color: var(--grey); font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; margin: 18px 0 24px; max-width: 46ch; }
+.actions, .guides { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.project { margin: 0; background: white; border-radius: 18px; border: 1px solid var(--line); }
+.project > a { display: block; border-radius: 17px 17px 0 0; }
+.project img { width: 100%; height: auto; border-radius: inherit; }
+.project figcaption { padding: 16px 20px; }
+.project p { color: var(--grey); font-size: 16px; margin-top: 4px; }
+.package { align-items: start; scroll-margin-top: 24px; }
+.terms { margin: 0; }
+.terms dt { border-top: 1px solid var(--line); color: var(--blue); padding-top: 15px; font-family: var(--font-head); font-weight: 700; font-size: 22px; }
+.terms dd { margin: 5px 0 16px; color: var(--grey); }
+.terms dd:last-child { margin-bottom: 0; }
+.next { padding-bottom: clamp(36px, 5vw, 64px); }
+.callout { border-radius: 20px; padding: clamp(24px, 4vw, 48px); background: var(--soft); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.callout p { margin-top: 10px; }
+.guides { margin-top: 24px; }
+.page a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .hero, .package { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .callout, .guides { flex-direction: column; align-items: flex-start; }
+}
