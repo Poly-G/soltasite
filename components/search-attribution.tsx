@@ -17,7 +17,7 @@ type Attribution = {
 };
 
 const STORAGE_KEY = ANALYTICS_STORAGE_KEY;
-const allowedEvents = new Set(['page_view','start_click','checkout_submit','checkout_session_created']);
+const allowedEvents = new Set(['page_view','inquiry_click','start_click','checkout_submit','checkout_session_created']);
 
 function clean(value: string | null, max: number): string | null {
   if (!value) return null;
@@ -83,8 +83,9 @@ export function trackSearchEvent(eventName: string, requestId?: string) {
   const attribution = getAttribution();
   if (!attribution) return;
   const path = window.location.pathname.slice(0, 500) || '/';
+  const reference = crypto.randomUUID();
   const body = {
-    dedupeKey: `${eventName}:${attribution.sessionId}:${requestId ?? 'none'}:${crypto.randomUUID()}`,
+    dedupeKey: `${eventName}:${reference}`,
     eventName,
     sessionId: attribution.sessionId,
     requestId: requestId ?? null,
@@ -105,6 +106,7 @@ export function trackSearchEvent(eventName: string, requestId?: string) {
     keepalive: true,
     credentials: 'same-origin',
   }).catch(() => {});
+  return reference;
 }
 
 export function SearchAttribution() {
@@ -131,6 +133,16 @@ export function SearchAttribution() {
       if (!(target instanceof HTMLAnchorElement)) return;
       try {
         const url = new URL(target.href, window.location.href);
+        if (target.hasAttribute('data-project-inquiry') && url.protocol === 'mailto:') {
+          const reference = trackSearchEvent('inquiry_click');
+          if (!reference) return;
+          const original = target.getAttribute('href')!;
+          url.searchParams.set('subject', url.searchParams.get('subject') + ' [ref ' + reference + ']');
+          target.href = url.href.replace(/\+/g, '%20');
+          // The browser opens the draft using this href after click dispatch.
+          window.setTimeout(() => target.setAttribute('href', original), 0);
+          return;
+        }
         if (url.origin === window.location.origin && url.pathname === '/start') trackSearchEvent('start_click');
       } catch {}
     }
