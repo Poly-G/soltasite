@@ -8,14 +8,14 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-cost',
   title: 'How Much Does an Actor Website Cost? | Solta Site',
-  description: 'Actor website costs range from DIY monthly subscriptions to custom design fees. See what you actually pay for, what to avoid, and how Solta Site compares at $499 once.',
+  description: 'Compare DIY and done-for-you actor website costs. See what Solta Site’s $499 build includes and what you could spend on your domain and updates after launch.',
   index: true,
 });
 
 const rows = [
   ['DIY website builder', 'Lower upfront cost', 'You build and maintain it yourself', 'Usually recurring'],
   ['Done-for-you custom designer', 'Higher upfront cost', 'Designer builds it for you', 'Often hosting or maintenance too'],
-  ['Solta Site', '$499 once', 'Built for you in 5 business days', 'No monthly hosting fee'],
+  ['Solta Site', '$499 once', 'Send your materials and review the design', 'Domain renewal and any extra updates'],
 ];
 
 export default function ActorWebsiteCostPage() {
@@ -38,7 +38,7 @@ export default function ActorWebsiteCostPage() {
           <div style={{ maxWidth: '900px' }}>
             <div className="eyebrow">Actor website cost</div>
             <h1>How much does an actor website cost?</h1>
-            <p className="lead">There is no single price. The real question is whether you want to build it yourself, hire someone to build it, or pay for a done-for-you actor site without an ongoing website subscription.</p>
+            <p className="lead">Solta Site charges $499 to build and host your actor website. You pay for your domain separately. To compare that with a DIY builder or a custom quote, add up the build, hosting, domain and edits over the same two years.</p>
           </div>
         </section>
 
@@ -83,8 +83,8 @@ export default function ActorWebsiteCostPage() {
                 </div>
                 <div className="card pad dark">
                   <div className="cap">Solta Site</div>
-                  <h3>$499, once.</h3>
-                  <p className="p">We build the actor website for you. Hosting is included, there is no monthly hosting fee, and two updates a year are included. Your domain renews separately in your name.</p>
+                  <h3>What would I pay in year two?</h3>
+                  <p className="p">Say you send new headshots in March and replace your reel in July. Those are your two included updates for the year. Your only cost that year is your domain renewal at your registrar’s rate. If you request a third update in October, add $29. Hosting is included.</p>
                 </div>
               </div>
             </div>

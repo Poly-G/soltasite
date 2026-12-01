@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-cost'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-12-01',
     },
     {
       url: canonicalUrl('/what-to-put-on-an-actor-website'),
