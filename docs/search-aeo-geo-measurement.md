@@ -9,6 +9,7 @@
 SoltaSite records privacy-light first-party search attribution in Supabase:
 
 - `page_view`
+- `inquiry_click`
 - `start_click`
 - `checkout_submit`
 - `checkout_session_created`
@@ -49,6 +50,20 @@ Current source groups:
 - paid
 - referral
 - unknown
+
+## Inquiry attribution
+
+Count project-button activations using `inquiry_click`. Count received inquiries from distinct inbound project conversations in the project mailbox. Qualify a conversation when the sender is asking about commissioning an actor website. Exclude replies within an existing thread, spam and internal tests.
+
+For a received subject containing `[ref UUID]`, look up the matching click in Supabase using a bound UUID parameter:
+
+```sql
+select created_at, landing_path, path as inquiry_page, source_group
+from public.soltasite_search_events
+where event_name = 'inquiry_click' and dedupe_key = 'inquiry_click:' || $1::text;
+```
+
+Report qualified threads by landing page and source. Include unmatched inquiries under unknown. A visitor may edit the subject, decline analytics, or open a draft and never send it.
 
 ## Purchase attribution
 

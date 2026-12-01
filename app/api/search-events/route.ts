@@ -9,7 +9,7 @@ const source = z.enum(['direct','google','bing','other_search','chatgpt','perple
 const optional = (max: number) => z.string().trim().max(max).nullable();
 const inputSchema = z.object({
   dedupeKey: z.string().min(8).max(200),
-  eventName: z.enum(['page_view','start_click','checkout_submit','checkout_session_created']),
+  eventName: z.enum(['page_view','inquiry_click','start_click','checkout_submit','checkout_session_created']),
   sessionId: z.uuid(),
   requestId: z.uuid().nullable(),
   path: z.string().min(1).max(500).startsWith('/'),
