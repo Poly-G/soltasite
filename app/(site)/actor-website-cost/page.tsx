@@ -44,7 +44,7 @@ export default function ActorWebsiteCostPage() {
               <Link href="/examples/keshia-sophia-jean">
                 <Image src="/assets/img/keshia-sophia-jean-desktop-hero.jpg" alt="Keshia Sophia Jean’s portfolio homepage with her headshot and handwritten name" width={2880} height={1800} sizes="(max-width: 760px) 90vw, 460px" />
               </Link>
-              <figcaption><Link href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s actor website <span aria-hidden="true">↗</span></Link></figcaption>
+              <figcaption><Link href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s actor website <span aria-hidden="true">→</span></Link></figcaption>
             </figure>
           </div>
         </section>
