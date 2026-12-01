@@ -1,6 +1,8 @@
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+import styles from './cost.module.css';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
 import { createPageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site-config';
@@ -11,12 +13,6 @@ export const metadata: Metadata = createPageMetadata({
   description: 'Compare DIY and done-for-you actor website costs. See what Solta Site’s $499 build includes and what you could spend on your domain and updates after launch.',
   index: true,
 });
-
-const rows = [
-  ['DIY website builder', 'Lower upfront cost', 'You build and maintain it yourself', 'Usually recurring'],
-  ['Done-for-you custom designer', 'Higher upfront cost', 'Designer builds it for you', 'Often hosting or maintenance too'],
-  ['Solta Site', '$499 once', 'Send your materials and review the design', 'Domain renewal and any extra updates'],
-];
 
 export default function ActorWebsiteCostPage() {
   const jsonLd = {
@@ -33,96 +29,61 @@ export default function ActorWebsiteCostPage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '900px' }}>
-            <div className="eyebrow">Actor website cost</div>
-            <h1>How much does an actor website cost?</h1>
-            <p className="lead">Solta Site charges $499 to build and host your actor website. You pay for your domain separately. To compare that with a DIY builder or a custom quote, add up the build, hosting, domain and edits over the same two years.</p>
-          </div>
-        </section>
-
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
-          <div style={{ maxWidth: '980px', overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '680px' }}>
-              <thead>
-                <tr>
-                  {['Option', 'Upfront cost', 'Your time', 'Ongoing cost'].map((heading) => (
-                    <th key={heading} style={{ textAlign: 'left', padding: '16px 14px', borderBottom: '1px solid var(--line)' }}>{heading}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell) => <td key={cell} style={{ padding: '18px 14px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>{cell}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="band">
-          <div className="wrap sec">
-            <div style={{ maxWidth: '900px' }}>
-              <div className="cap">The three common ways to pay</div>
-              <h2 style={{ paddingTop: '10px' }}>What changes the price?</h2>
-              <div className="cols2" style={{ marginTop: '36px' }}>
-                <div className="card pad">
-                  <h3>DIY website builders</h3>
-                  <p className="p">The cash cost can look low because you pay by the month or year. The tradeoff is your time: choosing a template, laying out pages, resizing photos, embedding your reel, connecting a domain and keeping everything current.</p>
-                </div>
-                <div className="card pad">
-                  <h3>Custom web designers</h3>
-                  <p className="p">A designer can create something more tailored, but custom projects usually cost more upfront. Depending on the provider, hosting, maintenance, edits and additional pages may be separate charges.</p>
-                </div>
-                <div className="card pad">
-                  <h3>Done-for-you actor websites</h3>
-                  <p className="p">This sits between the two: a site built around the materials actors actually use, without paying for a full custom-agency engagement or spending your own weekend inside a site builder.</p>
-                </div>
-                <div className="card pad dark">
-                  <div className="cap">Solta Site</div>
-                  <h3>What would I pay in year two?</h3>
-                  <p className="p">Say you send new headshots in March and replace your reel in July. Those are your two included updates for the year. Your only cost that year is your domain renewal at your registrar’s rate. If you request a third update in October, add $29. Hosting is included.</p>
-                </div>
+      <main id="main" className={styles.page}>
+        <section className={styles.hero}>
+          <div className={`wrap ${styles.heroGrid}`}>
+            <div>
+              <h1>How much does an actor website <span className="mark">cost?</span></h1>
+              <p className={styles.lead}>Solta Site builds and hosts your actor website for $499. Your domain is a separate expense.</p>
+              <div className={styles.actions}>
+                <a className="btn" href="#compare">Compare your options ↓</a>
+                <Link className="link" href="/actor-website-design">Explore the $499 build</Link>
               </div>
             </div>
+            <figure className={styles.sample}>
+              <Link href="/examples/keshia-sophia-jean">
+                <Image src="/assets/img/keshia-sophia-jean-desktop-hero.jpg" alt="Keshia Sophia Jean’s portfolio homepage with her headshot and handwritten name" width={2880} height={1800} sizes="(max-width: 760px) 90vw, 460px" />
+              </Link>
+              <figcaption><Link href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s actor website <span aria-hidden="true">↗</span></Link></figcaption>
+            </figure>
           </div>
         </section>
-
-                <section className="wrap sec">
-          <div style={{ maxWidth: '900px' }}>
-            <div className="cap">Compare the total, not just the headline price</div>
-            <h2 style={{ paddingTop: '10px' }}>Before you compare actor website prices, check what the price actually includes.</h2>
-            <ul className="p" style={{ paddingLeft: '20px', display: 'grid', gap: '10px', marginTop: '24px' }}>
-              <li>Is hosting included or billed separately?</li>
-              <li>Who owns and renews the domain?</li>
-              <li>Are mobile layouts included?</li>
-              <li>How many revision rounds are included?</li>
-              <li>What happens when your headshots, reel or representation changes?</li>
-              <li>Are there extra charges for pages, photos or video embeds?</li>
-            </ul>
-            <p className="p">For the content itself, use the <Link href="/what-to-put-on-an-actor-website">actor website checklist →</Link></p>
-            <p className="p">Still comparing how to build it? <Link href="/actor-website-builder">Compare DIY builders with done-for-you design →</Link></p>
-            <p className="p">Choosing a platform? <Link href="/best-website-builder-for-actors">Compare the best website builders for actors →</Link></p>
-            <p className="p">Using a link-in-bio page now? <Link href="/actor-website-vs-linktree">See actor website vs Linktree →</Link></p>
+        <section id="compare" className={`wrap ${styles.section}`}>
+          <h2>Three ways to build your site</h2>
+          <div className={styles.options}>
+            {[
+              { name: 'DIY builder', price: 'Subscription', work: 'Choose a template, resize photos, embed your reel and maintain the site yourself.', ongoing: 'Monthly or annual plan plus any domain fees.' },
+              { name: 'Custom designer', price: 'By quote', work: 'Brief the designer and review the work. Ask how many revisions the quote includes.', ongoing: 'Check the quote for hosting, maintenance and future edits.' },
+              { name: 'Solta Site', price: '$499 once', work: 'Send your headshots, reel, résumé and credits. We build the site and you review it.', ongoing: 'Hosting and two updates a year included. Pay for your domain separately.' },
+            ].map(option => (
+              <article key={option.name} className={styles.option}>
+                <h3>{option.name}</h3><p className={styles.price}>{option.price}</p>
+                <dl><dt>Your part</dt><dd>{option.work}</dd><dt>After launch</dt><dd>{option.ongoing}</dd></dl>
+              </article>
+            ))}
           </div>
         </section>
-
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
-          <div className="close">
-            <div className="circ"></div>
-            <div className="in">
-              <h2>Want the site without learning a website builder?</h2>
-              <p className="lead">Send us your materials. We build it around you and put it live on your domain.</p>
-              <p className="p">Want the full service details first? <Link href="/actor-website-design">See our actor website design service →</Link></p>
-              <div className="ctas">
-                <ProjectLink />
-                <Link className="link" href="/actor-website-examples">See actor website examples <span className="ar" aria-hidden="true">→</span></Link>
-              </div>
-            </div>
+        <section className={`wrap ${styles.example}`}>
+          <div className={styles.ledger}>
+            <div><h2>What would I pay in year two?</h2><p>Say you change your headshots in March and your reel in July. With Solta Site, your only bill that year is your domain renewal, unless you ask for another update.</p></div>
+            <dl>
+              <div><dt>Hosting</dt><dd>Included</dd></div>
+              <div><dt>Headshot and reel updates</dt><dd>Both included</dd></div>
+              <div><dt>Domain renewal</dt><dd>Registrar’s rate</dd></div>
+              <div><dt>Optional third update</dt><dd>$29</dd></div>
+            </dl>
           </div>
+        </section>
+        <section className={`wrap ${styles.end}`}>
+          <div><h2>Before you choose</h2><p>Compare prices over two years. Ask who owns the domain, who tests the mobile layout, how many revisions you get and what extra pages or media will cost.</p>
+            <nav aria-label="Actor website guides" className={styles.links}>
+              <Link href="/actor-website-builder">DIY vs. done-for-you</Link>
+              <Link href="/best-website-builder-for-actors">Compare website builders</Link>
+              <Link href="/what-to-put-on-an-actor-website">Materials checklist</Link>
+              <Link href="/actor-website-vs-linktree">Actor website vs. Linktree</Link>
+            </nav>
+          </div>
+          <div className={styles.contact}><h2>Want us to build it?</h2><p>Tell us about your work and whether you already have a domain.</p><div className={styles.actions}><ProjectLink /><Link className="link" href="/actor-website-examples">See actor portfolios</Link></div></div>
         </section>
       </main>
       <SiteFooter />
