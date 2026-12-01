@@ -10,6 +10,7 @@ for (const consent of ['Accept', 'Decline']) {
     await page.goto('/actor-website-cost?utm_source=google');
     await page.getByRole('button', { name: consent, exact: true }).click();
     await page.locator('main a[href="/actor-website-design"]').first().click();
+    await expect(page).toHaveURL(/actor-website-design$/);
     const link = page.locator('main a[data-project-inquiry]').first();
     // Capture the email draft that would open without launching an email app.
     await link.evaluate(el => el.addEventListener('click', event => {
