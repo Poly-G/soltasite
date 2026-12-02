@@ -41,7 +41,7 @@ export default function ActorWebsiteBuilderPage() {
           <div style={{ maxWidth: '930px' }}>
             <div className="eyebrow">Actor website builder guide</div>
             <h1>Do you need an actor website builder — or someone to build it for you?</h1>
-            <p className="lead">Actor website builders can get you online quickly. The tradeoff is that you still make the layout, styling, content and maintenance decisions yourself. Solta Site is for actors who want the finished site without becoming the website builder.</p>
+            <p className="lead">Actor website builders can get you online quickly. The tradeoff is that you still make the layout, styling, content and maintenance decisions yourself. If you’d like someone to handle those decisions, <Link className="link" href="/actor-website-design">see what our $499 actor website design service includes</Link>.</p>
           </div>
         </section>
 
@@ -169,7 +169,6 @@ export default function ActorWebsiteBuilderPage() {
             <div className="cap">Compare the next step</div>
             <h2 style={{ paddingTop: '10px' }}>Want to see what the finished version can look like?</h2>
             <div className="ctas" style={{ paddingTop: '24px' }}>
-              <Link className="link" href="/actor-website-design">Actor website design service <span className="ar" aria-hidden="true">→</span></Link>
               <Link className="link" href="/actor-website-examples">Actor website examples <span className="ar" aria-hidden="true">→</span></Link>
               <Link className="link" href="/actor-website-cost">Actor website cost breakdown <span className="ar" aria-hidden="true">→</span></Link>
               <Link className="link" href="/what-to-put-on-an-actor-website">Actor website checklist <span className="ar" aria-hidden="true">→</span></Link>

@@ -116,7 +116,7 @@ export default function BestWebsiteBuilderForActorsPage() {
               <p>Solta Site builds your actor website for $499 once, with hosting included. See how Keshia Sophia Jean brings her reel, four headshot looks and Actors Access résumé together on one site.</p>
               <div className={styles.actions}>
                 <ProjectLink />
-                <Link className="link" href="/actor-website-design">See the service details →</Link>
+                <Link className="link" href="/actor-website-design">Explore the $499 actor website design package →</Link>
               </div>
             </div>
             <figure>
