@@ -9,8 +9,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-design',
-  title: 'Actor Website Design · Built for You for $499 Once | Solta Site',
-  description: 'Done-for-you actor website design with your headshots, reel, resume, credits and contact details on your own domain. Built in 5 business days for $499 once.',
+  title: 'Web Design for Actors | $499 Actor Portfolio Websites | Solta Site',
+  description: 'See a working actor portfolio and what $499 includes. We design and launch your website with your reel, headshots and résumé within five business days of receiving your materials.',
   index: true,
 });
 
@@ -34,7 +34,7 @@ export default function ActorWebsiteDesignPage() {
         <section className="band">
           <div className={`wrap ${styles.hero}`}>
             <div>
-              <h1>An actor website <span className="mark">built for you.</span></h1>
+              <h1>Web design <span className="mark">for actors.</span></h1>
               <p className={styles.lead}>Your reel, headshots and credits on your own domain. We design and build the site for $499 once, with hosting included.</p>
               <div className={styles.actions}><ProjectLink /><a className="link" href="#package">What’s included ↓</a></div>
             </div>
