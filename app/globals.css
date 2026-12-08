@@ -76,3 +76,8 @@ button:disabled { cursor: not-allowed; }
   .cookie-consent__actions { width: 100%; }
   .cookie-consent__actions button { flex: 1; }
 }
+.cookie-consent { max-height: calc(100dvh - 32px); overflow: auto; }
+.cookie-consent__actions button { border: 1px solid #354f8f; background: white; color: #233a74; font-weight: 600; }
+.cookie-consent__actions button:hover { background: #e4eafa; }
+.cookie-consent__copy a, .analytics-choices { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.analytics-choices { color: inherit; padding-block: 8px; }

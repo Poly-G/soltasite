@@ -1,0 +1,107 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function observe(page: Page) {
+  const events: {path: string; counts?: Record<string, number>}[] = [];
+  await page.route(/\/api\/(search-events|ux)$/, route => {
+    events.push(route.request().postDataJSON());
+    return route.fulfill({status: 202, json: {ok: true}});
+  });
+  return events;
+}
+
+test('a fresh opt-in gates coarse region counts and navigation', async ({page}) => {
+  const events = await observe(page);
+  await page.addInitScript(() => localStorage.setItem('soltasite_consent_v1','accepted'));
+  await page.goto('/actor-website-vs-linktree?private=never-store');
+  await page.locator('h1').click();
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  expect(events).toEqual([]);
+  await page.getByRole('button',{name:'Accept',exact:true}).click();
+  await page.locator('main nav a[href="/actor-website-design"]').click();
+  await expect.poll(() => events.filter(e => e.counts).length).toBe(1);
+  const row = events.find(e => e.counts)!;
+  expect(row.path).toBe('/actor-website-vs-linktree');
+  expect(row.counts).toMatchObject({view:1, 'to:/actor-website-design':1});
+  expect(Object.keys(row.counts!).filter(k => k.startsWith('cell'))).toHaveLength(1);
+  expect(JSON.stringify(events)).not.toContain('never-store');
+  expect(row).not.toHaveProperty('sessionId');
+});
+
+test('withdrawal clears storage and discards unflushed counts', async ({page}) => {
+  const events = await observe(page);
+  await page.goto('/');
+  await page.getByRole('button',{name:'Accept',exact:true}).click();
+  await expect.poll(() => events.length).toBe(1);
+  await page.locator('h1').click();
+  await page.locator('footer .analytics-choices').click();
+  await page.getByRole('button',{name:'Decline'}).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  expect(await page.evaluate(() => sessionStorage.getItem('soltasite_search_attribution_v1'))).toBeNull();
+  await page.goto('/actor-website-cost');
+  await page.locator('h1').click();
+  expect(events).toHaveLength(1);
+});
+
+test('a privacy signal overrides stored permission', async ({page}) => {
+  const events = await observe(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('soltasite_consent_v2','accepted');
+    Object.defineProperty(navigator, 'globalPrivacyControl', {value:true});
+  });
+  await page.goto('/actor-website-design');
+  await page.locator('footer .analytics-choices').click();
+  await expect(page.getByText(/Global Privacy Control/)).toBeVisible();
+  await page.goto('/');
+  expect(events).toHaveLength(0);
+});
+
+test('depth is counted once and private routes do not send maps', async ({page}) => {
+  const events = await observe(page);
+  await page.goto('/actor-website-builder');
+  await page.getByRole('button',{name:'Accept',exact:true}).click();
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await page.evaluate(() => { for(let i=0;i<2;i++) window.dispatchEvent(new Event('pagehide')); });
+  await expect.poll(() => events.filter(e => e.counts).length).toBe(1);
+  expect(events.find(e => e.counts)?.counts).toMatchObject({reach25:1,reach50:1,reach75:1,reach90:1});
+  for (const path of ['/privacy','/start','/insights','/examples/maya']) {
+    await page.goto(path);
+    await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  }
+  expect(events.filter(e => e.counts)).toHaveLength(1);
+});
+
+test('internal tests are excluded from heatmaps', async ({page}) => {
+  const events = await observe(page);
+  await page.goto('/?utm_source=internal_qa');
+  await page.getByRole('button',{name:'Accept',exact:true}).click();
+  await page.locator('h1').click();
+  await page.goto('/actor-website-cost');
+  await expect.poll(() => events.length).toBe(2);
+  expect(events.filter(e => e.counts)).toHaveLength(0);
+});
+
+test('viewer renders a private JSON export locally', async ({page}) => {
+  const events = await observe(page);
+  await page.goto('/insights');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByLabel('Report data').fill(JSON.stringify([{since:'2026-11-10',through:'2026-12-07',
+    traffic:[], heatmaps:[{path:'/', device:'phone',metrics:{view:8,cell42:3,reach50:4,'to:/actor-website-design':2}}]}]));
+  await page.getByRole('button',{name:'View report'}).click();
+  await expect(page.getByText(/3 pointer clicks/)).toBeVisible();
+  await expect(page.getByText('/actor-website-design',{exact:true})).toBeVisible();
+  expect(events).toEqual([]);
+});
+
+test('marketing pages and privacy choices fit narrow screens', async ({page}) => {
+  await page.setViewportSize({width:360,height:740});
+  for (const path of ['/','/actor-website-design','/best-website-builder-for-actors','/privacy','/insights']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth),path).toBeLessThanOrEqual(360);
+    if (path !== '/insights') {
+      await expect(page.getByRole('button',{name:'Accept',exact:true})).toBeInViewport();
+      await expect(page.getByRole('button',{name:'Decline',exact:true})).toBeInViewport();
+    }
+  }
+});

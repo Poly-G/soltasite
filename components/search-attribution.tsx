@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 import { hasAnalyticsConsent, ANALYTICS_STORAGE_KEY } from '@/components/cookie-consent';
+import { observePage } from './ux-counters';
+import { destinations } from '@/lib/ux';
 import { usePathname } from 'next/navigation';
 
 type Attribution = {
@@ -22,7 +24,8 @@ const allowedEvents = new Set(['page_view','inquiry_click','start_click','checko
 function clean(value: string | null, max: number): string | null {
   if (!value) return null;
   const trimmed = value.trim().slice(0, max);
-  return trimmed || null;
+  // Ignore campaign values that resemble contact details or full URLs.
+  return /@|https?:|\d{7,}/i.test(trimmed) ? null : trimmed || null;
 }
 
 function sourceGroup(referrerHost: string | null, utmSource: string | null, utmMedium: string | null): string {
@@ -39,13 +42,13 @@ function sourceGroup(referrerHost: string | null, utmSource: string | null, utmM
 
   const host = (referrerHost ?? '').toLowerCase();
   if (!host) return utmSource ? 'unknown' : 'direct';
+  if (host === 'gemini.google.com') return 'gemini';
   if (host === 'google.com' || host.endsWith('.google.com')) return 'google';
   if (host === 'bing.com' || host.endsWith('.bing.com')) return 'bing';
   if (host === 'chatgpt.com' || host === 'chat.openai.com' || host.endsWith('.openai.com')) return 'chatgpt';
   if (host === 'perplexity.ai' || host.endsWith('.perplexity.ai')) return 'perplexity';
   if (host === 'copilot.microsoft.com' || host.endsWith('.copilot.microsoft.com')) return 'copilot';
   if (host === 'claude.ai' || host.endsWith('.claude.ai') || host.endsWith('.anthropic.com')) return 'claude';
-  if (host === 'gemini.google.com') return 'gemini';
   if (/duckduckgo|yahoo|ecosia|brave\.com/.test(host)) return 'other_search';
   if (/instagram|facebook|threads|tiktok|linkedin|x\.com|twitter|youtube/.test(host)) return 'social';
   return 'referral';
@@ -53,7 +56,8 @@ function sourceGroup(referrerHost: string | null, utmSource: string | null, utmM
 
 function getAttribution(): Attribution | null {
   if (typeof window === 'undefined' || !hasAnalyticsConsent()) return null;
-  const saved = sessionStorage.getItem(STORAGE_KEY);
+  let saved: string | null;
+  try { saved = sessionStorage.getItem(STORAGE_KEY); } catch { return null; }
   if (saved) {
     try { return JSON.parse(saved) as Attribution; } catch { sessionStorage.removeItem(STORAGE_KEY); }
   }
@@ -74,17 +78,19 @@ function getAttribution(): Attribution | null {
     utmContent: clean(params.get('utm_content'), 180),
     utmTerm: clean(params.get('utm_term'), 180),
   };
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+  try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch { return null; }
   return value;
 }
 
 export function trackSearchEvent(eventName: string, requestId?: string) {
   if (typeof window === 'undefined' || !allowedEvents.has(eventName) || !hasAnalyticsConsent()) return;
+  if (!destinations.includes(window.location.pathname)) return;
   const attribution = getAttribution();
   if (!attribution) return;
   const path = window.location.pathname.slice(0, 500) || '/';
   const reference = crypto.randomUUID();
   const body = {
+    consent: 'v2',
     dedupeKey: `${eventName}:${reference}`,
     eventName,
     sessionId: attribution.sessionId,
@@ -104,7 +110,8 @@ export function trackSearchEvent(eventName: string, requestId?: string) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     keepalive: true,
-    credentials: 'same-origin',
+    credentials: 'omit',
+    referrerPolicy: 'origin',
   }).catch(() => {});
   return reference;
 }
@@ -113,21 +120,30 @@ export function SearchAttribution() {
   const pathname = usePathname();
 
   useEffect(() => {
-    function recordPageView() {
+    if (!destinations.includes(pathname)) return;
+    let stop: ReturnType<typeof observePage>;
+    function start() {
       if (!hasAnalyticsConsent()) return;
-      getAttribution();
+      const attribution = getAttribution();
+      if (!attribution) return;
       trackSearchEvent('page_view');
+      if (attribution.utmSource !== 'internal_qa') stop = observePage(pathname);
     }
-
-    recordPageView();
-    window.addEventListener('soltasite:analytics-accepted', recordPageView);
-    return () => window.removeEventListener('soltasite:analytics-accepted', recordPageView);
+    function decline() {
+      stop?.(true);
+      stop = undefined;
+    }
+    start();
+    window.addEventListener('soltasite:analytics-accepted', start);
+    window.addEventListener('soltasite:analytics-declined', decline);
+    return () => {
+      stop?.();
+      window.removeEventListener('soltasite:analytics-accepted', start);
+      window.removeEventListener('soltasite:analytics-declined', decline);
+    };
   }, [pathname]);
 
   useEffect(() => {
-    function onDeclined() {
-      sessionStorage.removeItem(STORAGE_KEY);
-    }
     function onClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!(target instanceof HTMLAnchorElement)) return;
@@ -147,11 +163,7 @@ export function SearchAttribution() {
       } catch {}
     }
     document.addEventListener('click', onClick, { capture: true });
-    window.addEventListener('soltasite:analytics-declined', onDeclined);
-    return () => {
-      document.removeEventListener('click', onClick, { capture: true });
-      window.removeEventListener('soltasite:analytics-declined', onDeclined);
-    };
+    return () => document.removeEventListener('click', onClick, { capture: true });
   }, []);
 
   return null;

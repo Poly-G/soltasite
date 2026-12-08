@@ -1,14 +1,35 @@
-import type { Metadata } from "next";
-import { SiteHeader, SiteFooter } from "@/components/site-shell";
-import { createPageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import type { Metadata } from 'next';
+import { SiteHeader, SiteFooter } from '@/components/site-shell';
+import { AnalyticsChoices } from '@/components/cookie-consent';
+import { createPageMetadata } from '@/lib/seo';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
-  path: "/privacy",
-  title: "Privacy | Solta Site",
-  description: "How Solta Site handles information provided for actor websites.",
+  path: '/privacy',
+  title: 'Privacy | Solta Site',
+  description: 'How Solta Site uses project information and optional analytics.',
 });
 
 export default function Page() {
- return <><SiteHeader mode="simple" /><main className="wrap min-h-[50vh]" style={{"paddingTop": "72px", "paddingBottom": "96px"}} id="main"><div style={{"maxWidth": "760px"}}><div className="form-head"><h1 className="text-[56px] max-[860px]:text-[40px] break-words">Privacy</h1><p className="lead">Placeholder. Poly writes this page, starting from the matching page on soltaworks.com and adjusting it for the actor product (payments by Stripe, files held for the build, the two-round refund rule).</p></div><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>What we collect</h3><p className="p">Name, email, the materials you send for your site, and payment details handled by Stripe (we never see card numbers).</p></section><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>What we use it for</h3><p className="p">Building and hosting your site, the receipt and review emails, and replying to you.</p></section><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>Who else sees it</h3><p className="p">Service providers only: hosting, email, payments, file storage, spam protection.</p></section><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>Site analytics</h3><p className="p">With your consent, we record page visits, referral source, campaign tags and an anonymous session ID so we can see how people find Solta Site and whether they start or complete checkout. When you click the project inquiry button, we add a reference to your email draft so we can connect a received inquiry to the page and source that led you here. You can remove the reference before sending. If you decline, this analytics tracking stays off. The analytics record does not store your name, email, IP address or raw browser user agent.</p></section><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>Cookies & browser storage</h3><p className="p">We do not use advertising cookies or cross-site tracking. The site stores your consent choice so we can remember whether you accepted or declined analytics. If you accept, search attribution is stored in first-party session storage for the current browser session. If you decline, that analytics storage is not created and any existing attribution session data is removed. Turnstile may use strictly necessary browser storage for spam protection when a protected form is used.</p></section><section style={{"padding": "28px 0", "borderTop": "1px solid var(--line)"}}><h3 style={{"paddingBottom": "8px"}}>Your choices</h3><p className="p">Ask for a copy of your data or ask us to delete it: <a href={`mailto:${siteConfig.contactEmail}`} className="underline">{siteConfig.contactEmail}</a>.</p></section></div></main><SiteFooter compact /></>;
+  return <>
+    <SiteHeader mode="simple" />
+    <main className="wrap py-16" id="main">
+      <article className="max-w-[740px] space-y-6">
+        <h1>Privacy</h1>
+        <p className="lead">You can browse Solta Site and ask about a website with optional analytics turned off.</p>
+        <AnalyticsChoices />
+        <h2>Project information</h2>
+        <p>We use the name, email, photos, résumé, footage and other materials you provide to reply, build your site and manage reviews and updates. Stripe handles card details. We use providers for hosting, storage, email, payment and spam protection. Services that deliver and protect the site may process technical information such as IP addresses.</p>
+        <h2>Optional analytics</h2>
+        <p>If you accept, we use first-party analytics to understand how visitors find us and which pages lead to project inquiries. We record a random session ID, page and landing paths, referral host, campaign tags and actions such as starting checkout. A checkout reference can connect a consenting session to a completed order.</p>
+        <p>When you use the inquiry button, we add a removable reference to your email subject so we can match a received message to the page and traffic source. Opening an email draft does not send it.</p>
+        <p>On public marketing pages, we also count clicks by approximate page region, link destination, screen size group and how far down the page visitors reach. We store these as daily totals in Supabase, separately from session records. We do not record sessions, keystrokes, form contents or exact click coordinates. Heatmaps are off on checkout, order, upload and portfolio demo pages.</p>
+        <h2>Your choices</h2>
+        <p>We store your preference in this browser. If you accept, we keep attribution in session storage for this tab. Declining stops new optional tracking and clears that session storage. It does not erase earlier records. You can change your choice using Analytics choices in the footer. A Global Privacy Control signal keeps optional analytics off.</p>
+        <p>We do not use advertising cookies or cross-site tracking. Turnstile may use necessary browser storage for spam protection on protected forms.</p>
+        <p>To ask about your information or request a copy or deletion, email <a className="link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.</p>
+      </article>
+    </main>
+    <SiteFooter compact />
+  </>;
 }
