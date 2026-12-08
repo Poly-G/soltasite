@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -32,7 +33,7 @@ export default function CastingDirectorActorWebsitePage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-05',
-    dateModified: '2026-11-05',
+    dateModified: '2026-12-07',
     citation: [
       'https://support.castingnetworks.com/en/articles/11241473',
       'https://support.castingnetworks.com/en/articles/11227969',
@@ -45,24 +46,28 @@ export default function CastingDirectorActorWebsitePage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Actor website guide</div>
-            <h1>What do casting directors need from an actor website?</h1>
-            <p className="lead">A personal website does not replace a casting profile, and casting directors do not need every actor to have one. But if they open your site, it should make the same professional material they already review elsewhere easy to find: a current photo, performance media, credits, resume information and a clear contact route.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Casting guide"
+          title={<>What do <span className="mark">casting directors</span> need from your website?</>}
+          sections={[
+            ['priorities', 'Five things to make easy to find'],
+            ['profiles', 'Where casting profiles fit in'],
+            ['order', 'How to order your page'],
+          ]}
+        >
+          Follow the submission instructions first. When someone opens your website, make it easy to match your face to your name, watch a scene and find your contact details.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div className="card pad dark" style={{ maxWidth: '940px' }}>
             <div className="cap">The useful rule</div>
-            <h2 style={{ paddingTop: '10px' }}>Do not invent a new workflow for the visitor.</h2>
+            <h2 style={{ paddingTop: '10px' }}>Keep the reel and contact link easy to spot.</h2>
             <p className="p">Casting Networks lets casting open a talent profile and quickly review photos, credits and reels, then drill into assets, skills and additional information. Your website should make those same core materials just as easy to scan.</p>
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="priorities">
           <div className="wrap sec">
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">Five priorities</div>
@@ -79,7 +84,7 @@ export default function CastingDirectorActorWebsitePage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="profiles">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">What the site should not try to replace</div>
             <h2 style={{ paddingTop: '10px' }}>Keep your casting profiles current first.</h2>
@@ -92,12 +97,12 @@ export default function CastingDirectorActorWebsitePage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="order">
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">A simple page order</div>
               <h2 style={{ paddingTop: '10px' }}>If someone only gives the page a quick scan, the essentials should still land.</h2>
-              <div style={{ display: 'grid', gap: '20px', marginTop: '30px' }}>
+              <div className="guide-list">
                 <div><h3>1. Name + current headshot</h3><p className="p">Confirm identity immediately.</p></div>
                 <div><h3>2. Reel or strongest clip</h3><p className="p">Let the work play without forcing a visitor through a menu.</p></div>
                 <div><h3>3. Credits + resume</h3><p className="p">Show the important credits on-page and offer the full PDF when needed.</p></div>

@@ -1,3 +1,4 @@
+import { GuideIntro, GuideComparison } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -33,7 +34,7 @@ export default function ActorWebsiteVsLinktreePage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-04',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-07',
     citation: [
       'https://linktr.ee/help/articles/5434130-about-linktree',
       'https://linktr.ee/help/articles/6571689-about-custom-domains',
@@ -45,49 +46,42 @@ export default function ActorWebsiteVsLinktreePage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Actor website guide</div>
-            <h1>Actor website vs Linktree: which one do you actually need?</h1>
-            <p className="lead">If a casting notice asks for a reel, send the reel link. For an Instagram bio with several destinations, Linktree can work well. When an agent asks for your full portfolio, an actor website puts your reel, headshots, résumé and contact details together.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Actor website guide"
+          title={<>Actor website vs <span className="mark">Linktree</span></>}
+          sections={[
+            ['compare', 'Compare the two side by side'],
+            ['linktree', 'When to use Linktree'],
+            ['website', 'When to send your website'],
+          ]}
+        >
+          If a casting notice asks for a reel, send the reel link. Linktree works well for a bio with several destinations. For an agent who wants your full portfolio, a website puts your reel, headshots, résumé and contact details together.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div style={{ maxWidth: '900px' }}>
             <div className="card pad dark">
               <div className="cap">The short answer</div>
-              <h2 style={{ paddingTop: '10px' }}>Use Linktree for routing. Use a website for presentation.</h2>
+              <h2 style={{ paddingTop: '10px' }}>Send a list of links or show the work in one place.</h2>
               <p className="p">If most people find you through Instagram or TikTok and you mainly need one place to send them to IMDb, Actors Access, your reel and your socials, Linktree can do that well. If you want one professional page someone can open after searching your name, reading your resume or getting referred to you, a dedicated actor website is the stronger fit.</p>
             </div>
           </div>
         </section>
 
-        <section className="wrap sec">
-          <div style={{ maxWidth: '1040px', overflowX: 'auto' }}>
+        <section className="wrap sec" id="compare">
+          <div style={{ maxWidth: '1040px' }}>
             <div className="cap">Side by side</div>
-            <h2 style={{ paddingTop: '10px' }}>The difference is not “simple page vs fancy page.” It is routing vs presenting.</h2>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '760px', marginTop: '32px' }}>
-              <thead>
-                <tr>
-                  {['', 'Linktree', 'Actor website'].map((heading) => (
-                    <th key={heading || 'feature'} style={{ textAlign: 'left', padding: '16px 14px', borderBottom: '1px solid var(--line)' }}>{heading || 'Feature'}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell) => <td key={cell} style={{ padding: '18px 14px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>{cell}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <h2 style={{ paddingTop: '10px' }}>What can someone see after one click?</h2>
+            <GuideComparison
+              label="Actor website vs Linktree"
+              headings={['Feature', 'Linktree', 'Actor website']}
+              rows={rows}
+            />
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="linktree">
           <div className="wrap sec">
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">When Linktree makes sense</div>
@@ -114,11 +108,11 @@ export default function ActorWebsiteVsLinktreePage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="website">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">When an actor website makes more sense</div>
             <h2 style={{ paddingTop: '10px' }}>It is better when the visitor should understand you before clicking anywhere else.</h2>
-            <div style={{ display: 'grid', gap: '22px', marginTop: '32px' }}>
+            <div className="guide-list">
               <div>
                 <h3>You want your reel visible immediately</h3>
                 <p className="p">A dedicated site can put your strongest clip next to your name and current headshot instead of making the visitor choose a separate reel link first.</p>

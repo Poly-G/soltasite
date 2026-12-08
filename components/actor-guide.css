@@ -1,0 +1,97 @@
+/* Guide typography and sections are scoped away from the landing page and portfolio demos. */
+.actor-guide {
+  --space: clamp(36px, 5vw, 68px);
+  overflow-wrap: anywhere;
+}
+.actor-guide .guide-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(295px, 1fr);
+  gap: clamp(30px, 6vw, 84px);
+  align-items: center;
+  padding-block: var(--space);
+}
+.actor-guide h1 { font-size: clamp(38px, 5vw, 68px); text-wrap: balance; }
+.actor-guide .mark { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.actor-guide h2 { font-size: clamp(30px, 3.3vw, 46px); max-width: 32ch; text-wrap: balance; }
+.actor-guide h3 { font-size: clamp(21px, 2vw, 25px); }
+.actor-guide .guide-label, .actor-guide .cap {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--blue);
+}
+.actor-guide .guide-label { margin-bottom: 14px; }
+.actor-guide .lead { font-size: clamp(18px, 1.55vw, 21px); max-width: 62ch; }
+.actor-guide :is(h1,h2) + p { margin-top: 18px; }
+.actor-guide :is(h3,p) + p { margin-top: 10px; }
+.actor-guide .p { max-width: 72ch; }
+.actor-guide .p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.actor-guide a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.actor-guide .guide-intro nav {
+  padding: clamp(22px, 2.4vw, 34px);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.actor-guide nav h2 { font-size: 25px; }
+.actor-guide nav ol { margin: 16px 0 20px; border-top: 1px solid var(--line); }
+.actor-guide nav li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+.actor-guide nav li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.actor-guide nav .link { color: var(--ink); font-size: 16px; }
+.actor-guide .sec { padding-block: var(--space); }
+.actor-guide section[id] { scroll-margin-top: 22px; }
+.actor-guide .sec > div { margin-inline: auto; }
+.actor-guide .card.pad { padding: clamp(22px, 3vw, 36px); border-radius: 18px; }
+.actor-guide .card.dark { background: var(--ink); color: var(--cream); }
+.actor-guide .dark :is(.p,.lead,.p a,.link) { color: var(--cream); }
+.actor-guide .dark .cap { color: var(--soft); }
+.actor-guide .ctas { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+.actor-guide .close .lead { margin-top: 0; }
+.actor-guide .btn { white-space: normal; text-align: center; }
+.actor-guide .guide-list { margin-top: 28px; }
+.actor-guide .guide-list > div {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 12px 30px;
+  border-top: 1px solid var(--line);
+  padding-block: 22px;
+}
+.actor-guide .guide-list > div > p { margin: 0; }
+.actor-guide .guide-table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.actor-guide .guide-table :is(th,td) { padding: 16px 20px; text-align: left; vertical-align: top; }
+.actor-guide .guide-table thead { background: var(--blue); color: white; }
+.actor-guide .guide-table tbody th { width: 23%; font-family: var(--font-head); }
+.actor-guide .guide-table tr:nth-child(even) { background: var(--cream); }
+.actor-guide .guide-table td span { display: none; }
+.actor-guide .examples .cap { min-height: 0; }
+.actor-guide .ex .tile { padding: 0; overflow: hidden; background: var(--soft); }
+.actor-guide .ex .mini { width: 92%; }
+.actor-guide .mini .shot { height: auto; aspect-ratio: 1.6; }
+.actor-guide .ex > div:last-child { flex: 1; display: flex; flex-direction: column; }
+.actor-guide .ex .link { margin-top: auto; padding-top: 18px; }
+@media (max-width: 860px) {
+  .actor-guide .guide-intro, .actor-guide .guide-list > div { grid-template-columns: minmax(0, 1fr); }
+  .actor-guide .examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 0; overflow: visible; }
+  .actor-guide .ex { width: 100%; max-width: 520px; margin-inline: auto; }
+  .actor-guide .ex .tile { height: auto; aspect-ratio: 1.35; }
+  .actor-guide .ex:hover { transform: none; }
+  .actor-guide .guide-table, .actor-guide .guide-table :is(tbody,tr,th,td) { display: block; }
+  .actor-guide .guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .actor-guide .guide-table tbody th { background: var(--blue); color: white; width: auto; padding-block: 12px; }
+  .actor-guide .guide-table td span { display: block; font-weight: 600; color: var(--blue); }
+  .actor-guide .guide-table td + td { padding-top: 0; }
+}

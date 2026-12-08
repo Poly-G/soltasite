@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -33,7 +34,7 @@ export default function ActingPortfolioWebsitePage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-04',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-07',
     citation: [
       'https://actorsaccess.com/',
       'https://support.castingnetworks.com/en/articles/11241473',
@@ -45,16 +46,20 @@ export default function ActingPortfolioWebsitePage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Acting portfolio website guide</div>
-            <h1>How do you make an acting portfolio website?</h1>
-            <p className="lead">Start with the materials casting and representation already expect to evaluate: a current headshot, strong performance media, credits or resume, and a clear professional contact route. Then build the website around making those things easy to see.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Portfolio guide"
+          title={<>How to make an <span className="mark">acting portfolio</span> website</>}
+          sections={[
+            ['steps', 'Build your portfolio step by step'],
+            ['structure', 'Plan a one-page website'],
+            ['options', 'Decide who will build it'],
+          ]}
+        >
+          Start with a current headshot, a clip you’re proud of and your strongest credits. Give someone watching your reel a clear way to reach you or your agent.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div className="card pad dark" style={{ maxWidth: '940px' }}>
             <div className="cap">The short answer</div>
             <h2 style={{ paddingTop: '10px' }}>An acting portfolio is a fast professional introduction.</h2>
@@ -62,11 +67,11 @@ export default function ActingPortfolioWebsitePage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="steps">
           <div className="wrap sec">
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">Step by step</div>
-              <h2 style={{ paddingTop: '10px' }}>Build the portfolio from the material outward.</h2>
+              <h2 style={{ paddingTop: '10px' }}>Choose your strongest work first.</h2>
               <div style={{ display: 'grid', gap: '22px', marginTop: '34px' }}>
                 {steps.map(([title, body]) => (
                   <article className="card pad" key={title}>
@@ -79,7 +84,7 @@ export default function ActingPortfolioWebsitePage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="structure">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">A simple structure</div>
             <h2 style={{ paddingTop: '10px' }}>Many actors can start with one clean page.</h2>
@@ -112,7 +117,7 @@ export default function ActingPortfolioWebsitePage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="options">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">DIY or done-for-you?</div>
             <h2 style={{ paddingTop: '10px' }}>Making the portfolio and learning a website builder are different jobs.</h2>
