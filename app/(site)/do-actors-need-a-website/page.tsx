@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -24,7 +25,7 @@ export default function DoActorsNeedAWebsitePage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-07',
     citation: ["https://actorsaccess.com/","https://support.castingnetworks.com/en/articles/11240193","https://help.imdb.com/article/imdbpro/membership-benefits/pro-tips-for-talent/GHQ5W5C2BJ2KWP77"],
   };
 
@@ -32,16 +33,20 @@ export default function DoActorsNeedAWebsitePage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '900px' }}>
-            <div className="eyebrow">Actor website guide</div>
-            <h1>Do actors need a website?</h1>
-            <p className="lead">Not strictly. You can get auditions, representation and bookings without one. But once you have solid materials, a personal website gives people one page about you that you control.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Actor website guide"
+          title={<>Do actors need <span className="mark">a website?</span></>}
+          sections={[
+            ['ready', 'When a site is worth it'],
+            ['wait', 'When you can wait'],
+            ['profiles', 'How casting profiles fit in'],
+          ]}
+        >
+          You can book roles without a website. Once you have a reel, headshots and credits to share, a single portfolio link makes it easier to introduce yourself to agents and collaborators.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div style={{ maxWidth: '900px' }}>
             <div className="card pad dark">
               <div className="cap">The short answer</div>
@@ -51,7 +56,7 @@ export default function DoActorsNeedAWebsitePage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="ready">
           <div className="wrap sec">
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">When it is worth having one</div>
@@ -78,7 +83,7 @@ export default function DoActorsNeedAWebsitePage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="wait">
           <div style={{ maxWidth: '900px' }}>
             <div className="cap">When it can wait</div>
             <h2 style={{ paddingTop: '10px' }}>Do not build a website before the materials are ready.</h2>
@@ -87,7 +92,7 @@ export default function DoActorsNeedAWebsitePage() {
           </div>
         </section>
 
-                <section className="band">
+        <section className="band" id="profiles">
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">How it fits with the tools you already use</div>

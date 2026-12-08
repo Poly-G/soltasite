@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -47,7 +48,7 @@ export default function ActorWebsiteChecklistPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-07',
     citation: ["https://actorsaccess.com/","https://support.castingnetworks.com/en/articles/11240193","https://help.imdb.com/article/imdbpro/industry-research/name-title-company-pages-faq/GLY9HY48QGA9F5QC"],
   };
 
@@ -55,16 +56,20 @@ export default function ActorWebsiteChecklistPage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '900px' }}>
-            <div className="eyebrow">Actor website checklist</div>
-            <h1>What should an actor website include?</h1>
-            <p className="lead">An actor website does not need dozens of pages. It needs to answer a few questions quickly: who are you, what do you look like now, what does your work look like, what have you done, and how should someone reach you?</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Actor website checklist"
+          title={<>What should an <span className="mark">actor website</span> include?</>}
+          sections={[
+            ['essentials', 'Review the five essentials'],
+            ['order', 'Decide what goes first'],
+            ['five-minute-portfolio-check', 'Try the five-minute portfolio check'],
+          ]}
+        >
+          Start with a current headshot, a reel or clip, selected credits, a résumé and a way to reach you. Then test how quickly someone can find each one on a phone.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec" id="essentials">
           <div style={{ maxWidth: '980px' }}>
             <div className="cap">The essentials</div>
             <h2 style={{ paddingTop: '10px' }}>Five things should be obvious within a few seconds.</h2>
@@ -79,12 +84,12 @@ export default function ActorWebsiteChecklistPage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="order">
           <div className="wrap sec">
             <div style={{ maxWidth: '900px' }}>
               <div className="cap">A simple order that works</div>
               <h2 style={{ paddingTop: '10px' }}>Build the page around how people actually scan it.</h2>
-              <div style={{ display: 'grid', gap: '22px', marginTop: '32px' }}>
+              <div className="guide-list">
                 <div>
                   <h3>Top of the page</h3>
                   <p className="p">Your name, current headshot, what kind of performer you are, and a direct path to your reel.</p>

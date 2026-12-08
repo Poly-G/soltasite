@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -46,18 +47,23 @@ export default function ActorWebsiteExamplesPage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '860px' }}>
-            <h1>3 actor website examples for film, commercial and theatre work</h1>
-            <p className="lead">Start with Keshia Sophia Jean’s portfolio to see how an independent film actor presents her reel while seeking representation. Then explore two demo sites: Maya’s for comedy and commercial work, and Devon’s for stage and screen.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Portfolio gallery"
+          title={<>3 actor website <span className="mark">examples</span></>}
+          sections={[
+            ['portfolios', 'Explore all three portfolios'],
+            ['review', 'Check the layout on your phone'],
+            ['choose', 'Choose a layout for your work'],
+          ]}
+        >
+          See how a film actor leads with her reel, then explore two demo sites for commercial and theatre work.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec" id="portfolios">
           <div className="examples">
             <article className="ex">
-              <div className="tile">
+              <Link className="tile" href="/examples/keshia-sophia-jean" aria-label="Open Keshia’s portfolio">
                 <div className="mini">
                   <div className="bar"><i></i><i></i><i></i><span>keshiajean.com</span></div>
                   <div className="shot" style={{ background: '#1C1412' }}>
@@ -66,12 +72,12 @@ export default function ActorWebsiteExamplesPage() {
                       alt="Keshia Sophia Jean's actor website on desktop: her name in a handwritten script beside a smiling headshot."
                       width={2880}
                       height={1800}
-                      sizes="(max-width: 860px) 258px, 310px"
+                      sizes="(max-width: 860px) 85vw, 310px"
                       style={{ objectFit: 'cover', objectPosition: '50% 50%' }}
                     />
                   </div>
                 </div>
-              </div>
+              </Link>
               <div>
                 <div className="cap">Real client site · Seeking representation</div>
                 <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>Keshia Sophia Jean</h2>
@@ -82,7 +88,7 @@ export default function ActorWebsiteExamplesPage() {
             </article>
             {examples.map((example) => (
               <article className="ex" key={example.name}>
-                <div className="tile" style={{ overflow: 'hidden' }}>
+                <Link className="tile" href={example.href} aria-label={`Open ${example.name}’s demo`}>
                   <Image
                     src={example.image}
                     alt={example.alt}
@@ -91,7 +97,7 @@ export default function ActorWebsiteExamplesPage() {
                     sizes="(max-width: 860px) 90vw, 380px"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 18%' }}
                   />
-                </div>
+                </Link>
                 <div>
                   <div className="cap">{example.label}</div>
                   <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>{example.name}</h2>
@@ -103,7 +109,7 @@ export default function ActorWebsiteExamplesPage() {
           </div>
         </section>
 
-                <section className="band">
+        <section className="band" id="review">
           <div className="wrap sec">
             <div style={{ maxWidth: '900px' }}>
               <div className="cap">What these examples have in common</div>
@@ -120,7 +126,7 @@ export default function ActorWebsiteExamplesPage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="choose">
           <div style={{ maxWidth: '900px' }}>
             <div className="cap">Choosing a direction</div>
             <h2 style={{ paddingTop: '10px' }}>Which layout fits your acting portfolio?</h2>

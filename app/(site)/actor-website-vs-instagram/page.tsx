@@ -1,3 +1,4 @@
+import { GuideIntro, GuideComparison } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -33,7 +34,7 @@ export default function ActorWebsiteVsInstagramPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-05',
-    dateModified: '2026-11-05',
+    dateModified: '2026-12-07',
     citation: [
       'https://actorsaccess.com/',
       'https://actorsaccess.com/register/',
@@ -44,47 +45,40 @@ export default function ActorWebsiteVsInstagramPage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Actor website guide</div>
-            <h1>Actor website vs Instagram: do you need both?</h1>
-            <p className="lead">Use Instagram to share a new clip or a behind-the-scenes photo. When someone asks for your reel and résumé, give them one portfolio link they can open without scrolling through posts. Put that link in your bio and keep your latest work at the top of the page.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Actor website guide"
+          title={<>Actor website vs <span className="mark">Instagram</span></>}
+          sections={[
+            ['compare', 'Compare the two side by side'],
+            ['instagram', 'What to post on Instagram'],
+            ['together', 'How to use both together'],
+          ]}
+        >
+          Use Instagram to share clips and updates. Put your portfolio link in your bio so an agent can find your reel, headshots and résumé without scrolling through posts.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div className="card pad dark" style={{ maxWidth: '940px' }}>
             <div className="cap">The short answer</div>
-            <h2 style={{ paddingTop: '10px' }}>Use social media to stay visible. Use your website to present the portfolio.</h2>
+            <h2 style={{ paddingTop: '10px' }}>Share the new clip on Instagram. Keep your reel on your site.</h2>
             <p className="p">Actors Access itself centers professional actor profiles around headshots, résumé and performance media. That is a good model for what your personal site should preserve, while Instagram can handle the more frequent, social side of your career.</p>
           </div>
         </section>
 
-        <section className="wrap sec">
-          <div style={{ maxWidth: '1040px', overflowX: 'auto' }}>
+        <section className="wrap sec" id="compare">
+          <div style={{ maxWidth: '1040px' }}>
             <div className="cap">Side by side</div>
-            <h2 style={{ paddingTop: '10px' }}>Social presence and professional portfolio are not the same thing.</h2>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '780px', marginTop: '30px' }}>
-              <thead>
-                <tr>
-                  {['', 'Instagram', 'Actor website'].map((heading) => (
-                    <th key={heading || 'feature'} style={{ textAlign: 'left', padding: '16px 14px', borderBottom: '1px solid var(--line)' }}>{heading || 'Feature'}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell) => <td key={cell} style={{ padding: '18px 14px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>{cell}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <h2 style={{ paddingTop: '10px' }}>Where should you share each part of your work?</h2>
+            <GuideComparison
+              label="Actor website vs Instagram"
+              headings={['Feature', 'Instagram', 'Actor website']}
+              rows={rows}
+            />
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="instagram">
           <div className="wrap sec">
             <div style={{ maxWidth: '980px' }}>
               <div className="cap">When Instagram is useful</div>
@@ -103,7 +97,7 @@ export default function ActorWebsiteVsInstagramPage() {
           <div style={{ maxWidth: '980px' }}>
             <div className="cap">Where Instagram is weaker</div>
             <h2 style={{ paddingTop: '10px' }}>A feed is not an ideal place to make someone assemble your professional package.</h2>
-            <div style={{ display: 'grid', gap: '20px', marginTop: '30px' }}>
+            <div className="guide-list">
               <div><h3>Your reel can get buried</h3><p className="p">A strong clip from months ago may sit far below newer posts, while a website can keep the reel in a fixed prominent position.</p></div>
               <div><h3>Your resume is not the center of the profile</h3><p className="p">Credits, training and a downloadable resume are easier to organize on a dedicated page.</p></div>
               <div><h3>The platform controls the experience</h3><p className="p">Your professional presentation lives inside someone else’s interface, navigation and product decisions.</p></div>
@@ -112,7 +106,7 @@ export default function ActorWebsiteVsInstagramPage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="together">
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">The strongest setup</div>

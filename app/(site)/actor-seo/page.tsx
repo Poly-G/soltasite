@@ -1,3 +1,4 @@
+import { GuideIntro } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -34,7 +35,7 @@ export default function ActorSeoPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-07',
     citation: ["https://developers.google.com/search/docs/essentials","https://developers.google.com/search/docs/appearance/ai-features","https://developers.google.com/search/docs/appearance/structured-data/organization","https://help.imdb.com/article/contribution/submission-guides/linking-to-imdb-on-external-sites/GJ6MHXQ7AHEMZL2Q"],
   };
 
@@ -42,16 +43,20 @@ export default function ActorSeoPage() {
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">SEO for actors</div>
-            <h1>How do actors show up when someone Googles their name?</h1>
-            <p className="lead">Actor SEO is mostly about making it easy for search engines to understand one thing: this website is the official professional page for this performer.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="SEO for actors"
+          title={<>How can people find you on <span className="mark">Google?</span></>}
+          sections={[
+            ['name', 'Choose your professional name'],
+            ['technical', 'Check the technical details'],
+            ['checklist', 'Use the actor SEO checklist'],
+          ]}
+        >
+          Use the same professional name on your website, casting profiles and credits. Give people searching for your name a page where they can recognize you, watch your work and get in touch.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec">
           <div className="card pad dark" style={{ maxWidth: '940px' }}>
             <div className="cap">The goal</div>
             <h2 style={{ paddingTop: '10px' }}>Rank for your own professional name first.</h2>
@@ -59,7 +64,7 @@ export default function ActorSeoPage() {
           </div>
         </section>
 
-        <section className="band">
+        <section className="band" id="name">
           <div className="wrap sec">
             <div style={{ maxWidth: '960px' }}>
               <div className="cap">1. Make your identity consistent</div>
@@ -126,11 +131,11 @@ export default function ActorSeoPage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="technical">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">4. Handle the technical basics</div>
             <h2 style={{ paddingTop: '10px' }}>The technical SEO should be boring and correct.</h2>
-            <div style={{ display: 'grid', gap: '20px', marginTop: '32px' }}>
+            <div className="guide-list">
               <div><h3>Unique title and description</h3><p className="p">Every important page should have a clear title, useful description and one canonical URL.</p></div>
               <div><h3>Sitemap and robots</h3><p className="p">Search engines should be able to discover the public pages you want indexed and avoid private or utility routes.</p></div>
               <div><h3>Structured data</h3><p className="p">Schema can help describe the organization, person or service represented by the visible page, as long as it matches what visitors actually see.</p></div>
@@ -158,7 +163,7 @@ export default function ActorSeoPage() {
           </div>
         </section>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
+        <section className="wrap sec" style={{ paddingTop: 0 }} id="checklist">
           <div style={{ maxWidth: '920px' }}>
             <div className="cap">Actor SEO checklist</div>
             <h2 style={{ paddingTop: '10px' }}>Before you send people to the site:</h2>

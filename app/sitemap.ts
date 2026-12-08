@@ -20,11 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/what-to-put-on-an-actor-website'),
-      lastModified: '2026-11-30',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/do-actors-need-a-website'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/actor-website-design'),
@@ -32,11 +32,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-builder'),
-      lastModified: '2026-12-01',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/actor-seo'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/actor-website-vs-linktree'),
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/acting-portfolio-website'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/best-website-builder-for-actors'),
@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/what-casting-directors-need-from-actor-website'),
-      lastModified: '2026-11-05',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/actor-website-vs-instagram'),

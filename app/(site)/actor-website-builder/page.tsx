@@ -1,3 +1,4 @@
+import { GuideIntro, GuideComparison } from '@/components/actor-guide';
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -29,40 +30,34 @@ export default function ActorWebsiteBuilderPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-11-04',
+    dateModified: '2026-12-07',
   };
 
   return (
     <div className="solta-site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <SiteHeader />
-      <main id="main">
-        <section className="wrap sec" style={{ paddingTop: '72px' }}>
-          <div style={{ maxWidth: '930px' }}>
-            <div className="eyebrow">Actor website builder guide</div>
-            <h1>Do you need an actor website builder — or someone to build it for you?</h1>
-            <p className="lead">Actor website builders can get you online quickly. The tradeoff is that you still make the layout, styling, content and maintenance decisions yourself. If you’d like someone to handle those decisions, <Link className="link" href="/actor-website-design">see what our $499 actor website design service includes</Link>.</p>
-          </div>
-        </section>
+      <main id="main" className="actor-guide">
+        <GuideIntro
+          label="Actor website builder guide"
+          title={<>Build your actor website or <span className="mark">hire a designer?</span></>}
+          sections={[
+            ['compare', 'Compare costs and responsibilities'],
+            ['work', 'What you’ll do yourself'],
+            ['service', 'What Solta Site handles'],
+          ]}
+        >
+          A builder gives you templates and an editor. You choose the photos, arrange your credits and test every page. A designer takes on that work for you.
+        </GuideIntro>
 
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
-          <div style={{ maxWidth: '1000px', overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '760px' }}>
-              <thead>
-                <tr>
-                  {['Option', 'Who builds it', 'Typical payment model', 'Best fit'].map((heading) => (
-                    <th key={heading} style={{ textAlign: 'left', padding: '16px 14px', borderBottom: '1px solid var(--line)' }}>{heading}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row[0]}>
-                    {row.map((cell) => <td key={cell} style={{ padding: '18px 14px', borderBottom: '1px solid var(--line)', verticalAlign: 'top' }}>{cell}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <section className="wrap sec" id="compare">
+          <div style={{ maxWidth: '1000px' }}>
+            <h2>Who builds it, and how do you pay?</h2>
+            <GuideComparison
+              label="Build your actor website or hire a designer?"
+              headings={['Option', 'Who builds it', 'Typical payment model', 'Best fit']}
+              rows={rows}
+            />
           </div>
         </section>
 
@@ -93,11 +88,11 @@ export default function ActorWebsiteBuilderPage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="work">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">What a builder still leaves to you</div>
             <h2 style={{ paddingTop: '10px' }}>The software can provide the editor. You still make the website.</h2>
-            <div style={{ display: 'grid', gap: '22px', marginTop: '32px' }}>
+            <div className="guide-list">
               <div>
                 <h3>Choosing the visual direction</h3>
                 <p className="p">You decide which template, fonts, spacing, image crops and page structure actually fit your type and materials.</p>
@@ -137,7 +132,7 @@ export default function ActorWebsiteBuilderPage() {
           </div>
         </section>
 
-        <section className="wrap sec">
+        <section className="wrap sec" id="service">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">The Solta Site approach</div>
             <h2 style={{ paddingTop: '10px' }}>You are not buying access to a builder.</h2>
