@@ -58,3 +58,18 @@ test('scrolling the guide leaves other pages unloaded until navigation', async (
   await expect(page).toHaveURL(/\/actor-website-design$/);
   await expect(page.locator('main h1')).toBeVisible();
 });
+
+test('search pages show the same portfolio links and costs they describe', async ({page}) => {
+  await page.goto('/actor-website-examples');
+  const list = await page.locator('.solta-site > script[type="application/ld+json"]').evaluate(el => JSON.parse(el.textContent!).mainEntity.itemListElement);
+  expect(list.map((item: {url: string}) => new URL(item.url).pathname)).toEqual(
+    await page.locator('main .tile').evaluateAll(items => items.map(item => item.getAttribute('href'))));
+  await page.getByRole('button',{name:'Decline',exact:true}).click();
+  await page.locator('a[href="/actor-website-cost#compare"]').click();
+  await expect(page.locator('#compare')).toContainText('$360');
+  await expect(page.locator('#compare')).toContainText('$600');
+  await page.goto('/actor-website-builder');
+  await expect(page.locator('main #compare a[href="/actor-website-cost#compare"]')).toBeVisible();
+  await page.goto('/actor-website-vs-linktree');
+  await expect(page.locator('main a[href="/examples/keshia-sophia-jean"]')).toBeVisible();
+});

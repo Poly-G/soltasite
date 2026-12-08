@@ -124,3 +124,18 @@ Prioritize:
 - external brand mentions.
 
 Do not create separate GEO-only URLs.
+
+## December 7 search and conversion baseline
+
+Google Web, Oct 30 through Dec 5, 2026. Page totals are independent. Do not sum page impressions for a property total.
+
+| Landing page | Web impressions | Web clicks | Average position | Google AI impressions | Google AI clicks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| /actor-website-cost | 23 | 0 | 9.1 | 1 | 0 |
+| /actor-website-vs-linktree | 21 | 0 | 7.9 | 5 | 0 |
+| /actor-website-examples | 113 | 0 | 60.0 | 3 | 0 |
+| /actor-website-builder | 41 | 2 | 35.7 | 2 | 2 |
+
+Google AI overlaps Web. Bing reported six homepage citations on November 23. Keep citations separate from clicks. Use completed 28-day windows before and after these edits, and track position changes alongside CTR. Earlier December 7 edits share the same baseline. Avoid attributing an improvement to a single edit.
+
+Run the current read-only docs/ux-report.sql in Solta Site Supabase and copy the result as JSON to https://soltasite.com/insights. Keep the export private. Expand the inquiry matcher and enter only reference UUIDs from genuine received project emails within the reporting period, one per line. The browser compares SHA-256 digests locally. Multiple matched clicks in a session count once. No match means attribution is unknown. Track email-arranged sales separately. Online checkout visits, submissions, Stripe sessions, and paid sessions are separate counts. Paid requires a purchase event and a live order still marked paid. QA is excluded. Without analytics consent there is no session to match. Clear the report when finished.

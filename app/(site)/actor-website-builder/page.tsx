@@ -47,17 +47,18 @@ export default function ActorWebsiteBuilderPage() {
             ['service', 'What Solta Site handles'],
           ]}
         >
-          A builder gives you templates and an editor. You choose the photos, arrange your credits and test every page. A designer takes on that work for you.
+          Choose an actor website builder if you want to swap clips and credits yourself. Hire a designer if you want to send your materials and review a finished portfolio. Solta Site charges $499 once for design, hosting and two updates a year. You pay for your domain separately.
         </GuideIntro>
 
         <section className="wrap sec" id="compare">
           <div style={{ maxWidth: '1000px' }}>
-            <h2>Who builds it, and how do you pay?</h2>
+            <h2>How does an actor website builder compare with a designer?</h2>
             <GuideComparison
               label="Build your actor website or hire a designer?"
               headings={['Option', 'Who builds it', 'Typical payment model', 'Best fit']}
               rows={rows}
             />
+            <p className="p" style={{ marginTop: '24px' }}>A $15 monthly plan costs $360 over two years. A $25 plan costs $600. These examples exclude domain fees and extras. <Link href="/actor-website-cost#compare">Compare the two-year totals with a $499 build</Link>.</p>
           </div>
         </section>
 
@@ -65,7 +66,7 @@ export default function ActorWebsiteBuilderPage() {
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">What actor website builders do well</div>
-              <h2 style={{ paddingTop: '10px' }}>They make the technical starting point easier.</h2>
+              <h2 style={{ paddingTop: '10px' }}>What do you get with a DIY builder?</h2>
               <div className="cols2" style={{ marginTop: '36px' }}>
                 <div className="card pad">
                   <h3>Templates and sections</h3>
@@ -91,7 +92,7 @@ export default function ActorWebsiteBuilderPage() {
         <section className="wrap sec" id="work">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">What a builder still leaves to you</div>
-            <h2 style={{ paddingTop: '10px' }}>The software can provide the editor. You still make the website.</h2>
+            <h2 style={{ paddingTop: '10px' }}>What will you need to do yourself?</h2>
             <div className="guide-list">
               <div>
                 <h3>Choosing the visual direction</h3>
@@ -116,18 +117,11 @@ export default function ActorWebsiteBuilderPage() {
         <section className="band">
           <div className="wrap sec">
             <div style={{ maxWidth: '960px' }}>
-              <div className="cap">When a builder makes sense</div>
-              <h2 style={{ paddingTop: '10px' }}>DIY is a good choice when you actually want DIY.</h2>
-              <div className="cols2" style={{ marginTop: '36px' }}>
-                <div className="card pad">
-                  <h3>Choose a builder if...</h3>
-                  <p className="p">You like making design decisions, want to edit everything yourself, need extra business features, or would rather trade your time for a lower upfront cost.</p>
-                </div>
-                <div className="card pad dark">
-                  <h3>Choose done-for-you if...</h3>
-                  <p className="p">You want to send your materials, review a finished direction and get the site live without learning an editor or building every section yourself.</p>
-                </div>
-              </div>
+              <div className="cap">Before you pay for a plan</div>
+            <h2 style={{ paddingTop: '10px' }}>Try one headshot, one clip and one credit.</h2>
+            <p className="lead">Open a template on your phone. Check the crop on your headshot, play the clip with sound and read the role and production name without zooming. Then replace the clip. If that last step feels easy, a builder may suit you.</p>
+            <p className="p">If you change your reel every month, compare the cost of those edits with a self-service plan. If you usually update your headshots and credits twice a year, those changes fit within Solta Site’s included updates.</p>
+            <p className="p"><Link href="/best-website-builder-for-actors">Compare individual builders</Link> or <Link href="/actor-website-examples">try the mobile test on three actor websites</Link>.</p>
             </div>
           </div>
         </section>
@@ -180,7 +174,7 @@ export default function ActorWebsiteBuilderPage() {
           <div className="close">
             <div className="circ"></div>
             <div className="in">
-              <h2>Skip the builder. Get the site.</h2>
+              <h2>Want us to build your portfolio?</h2>
               <p className="lead">Solta Site builds your actor website for you for $499 once.</p>
               <div className="ctas">
                 <ProjectLink />
