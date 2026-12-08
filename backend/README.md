@@ -2,9 +2,7 @@
 
 The implemented flow is **USD $499 checkout → verified paid access → private materials submission**. Next.js Node route handlers live in `app/api`; server-only helpers live in `lib/server`.
 
-**Status:** application code implemented; two migrations applied to the new SoltaSite project `rarcknqbxaeffevgpbvj`. All nine earlier hosted database verification gates passed, with their synthetic writes rolled back. Supabase access, Stripe sandbox credentials and order-access signing are scoped to the reviewed preview branch only. Separate Managed Turnstile widgets are configured for preview and Production. The owner approved a public exception for the stable preview hostname; project-level Vercel Authentication remains enabled elsewhere and Production still uses earlier `main` with commerce disabled.
-
-Hosted testing on commit `97cf787` has verified decline handling, one successful USD $499 test payment, signed webhook delivery, replay without duplicate order/event/outbox records, paid `/thanks` access, website attribution and draft restoration. The application wrote one paid test order and two pending paid-order outbox records; neither destination has a delivery attempt. **The test is partial and paused at browser file transfer.** The final snapshot has zero assets, storage objects, submissions or refund events, and the order remains paid so testing can resume. This is a browser-tooling blocker, not an established application-upload defect. See [hosted sandbox evidence](../docs/hosted-sandbox-test.md) for the exact checked scenarios. No KP or email delivery is active.
+**Status** — Production uses the live Stripe price. Sandbox verification included payment, PNG and PDF submission and refund. See [hosted sandbox evidence](../docs/hosted-sandbox-test.md) for the historical checks. Internal purchase alerts are scoped to production.
 
 ## Applied database migrations
 
@@ -58,7 +56,7 @@ Before accepting materials, the server verifies each referenced reservation, own
 
 Paid orders and accepted materials generate `v1.order.paid` and `v1.materials.submitted` outbox rows, with `source_system=soltasite`, stable event IDs and destinations for KP and email. These rows contain source references, not another copy of the full customer record.
 
-**The dispatcher, KP receiver, receipt sender, retry scheduler and provider credentials are not implemented.** A pending row means locally queued work, not delivery. `KP_SYNC_ENABLED=false` documents the disabled state; there is no sender to activate by changing that flag alone. See [KP connection](../docs/kp-connection.md).
+The signed Stripe webhook dispatches live paid orders to KP Duty and KP Mail. Materials delivery remains separate and disabled. See [KP connection](../docs/kp-connection.md) for retry behavior and recovery.
 
 ## Configuration and verification
 

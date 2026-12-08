@@ -1,3 +1,4 @@
+import { notifyPaidOrder } from '@/lib/server/order-alerts';
 import type Stripe from 'stripe';
 import { commerceConfig } from '@/lib/server/config';
 import { checkDatabaseError, database, stripeClient } from '@/lib/server/clients';
@@ -25,6 +26,7 @@ export async function POST(request: Request) {
         const saved = await db.rpc('soltasite_record_paid_order', input);
         checkDatabaseError(saved.error);
         try { await recordPurchaseAttribution(db, input.p_request_id); } catch {}
+        if (config.live && process.env.VERCEL_ENV === "production") await notifyPaidOrder(db, saved.data);
       },
       revokeRefundedOrder: async input => {
         const saved = await database(config).rpc('soltasite_revoke_refunded_order', input);

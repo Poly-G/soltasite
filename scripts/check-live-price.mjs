@@ -17,3 +17,16 @@ if (process.env.VERCEL_ENV === 'production' && process.env.SOLTASITE_COMMERCE_EN
   }
   console.log('Verified live one-time $499 USD Stripe price. No payment created.');
 }
+
+// Optional release check only. Neither receiver sends mail or creates a task for a probe.
+if (process.env.VERCEL_ENV === 'production' && process.env.SOLTASITE_VERIFY_ORDER_ALERTS === 'true') {
+  const { deliverOrder } = await import('../lib/server/order-delivery.ts');
+  const results = await Promise.allSettled(['kp','email'].map(async dest => {
+    await deliverOrder(dest, 'probe', 'readiness');
+    console.log('Verified order alert receiver ' + dest);
+  }));
+  for (const result of results) {
+    if (result.status === 'rejected') console.error('Order alert check failed', result.reason.message);
+  }
+  if (results.some(result => result.status === 'rejected')) throw new Error('Order alert receivers unavailable');
+}
