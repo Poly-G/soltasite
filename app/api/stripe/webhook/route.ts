@@ -1,7 +1,7 @@
 import type Stripe from 'stripe';
 import { commerceConfig } from '@/lib/server/config';
 import { checkDatabaseError, database, stripeClient } from '@/lib/server/clients';
-import { verifyPaidSession } from '@/lib/server/orders';
+import { verifyPaidSession } from '@/lib/server/paid-session';
 import { ApiError } from '@/lib/server/errors';
 import { boundedBody, errorResponse, json } from '@/lib/server/http';
 import { processVerifiedStripeEvent } from '@/lib/server/stripe-events';
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     try { event = stripe.webhooks.constructEvent(Buffer.from(raw), signature, config.stripeWebhookSecret); }
     catch { throw new ApiError(400, 'invalid_signature', 'Webhook verification failed.'); }
     await processVerifiedStripeEvent(event, config.live, {
-      verifyPaidSession: id => verifyPaidSession(id, config),
+      verifyPaidSession: id => verifyPaidSession(id, config, stripe),
       retrievePaymentIntent: id => stripe.paymentIntents.retrieve(id),
       recordPaidOrder: async input => {
         const db = database(config);

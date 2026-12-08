@@ -1,3 +1,4 @@
+import { sendAnalytics } from './analytics-request';
 import { hasAnalyticsConsent } from './cookie-consent';
 import { destinations, publicPages } from '@/lib/ux';
 
@@ -20,15 +21,14 @@ export function observePage(path: string) {
       }
     }
   }
-  function scroll() { if (!frame) frame = requestAnimationFrame(measure); }
+  function scroll() {
+    // Once the last threshold is reached, scrolling cannot change the result.
+    if (depth < 90 && !frame) frame = requestAnimationFrame(measure);
+  }
   function flush() {
-    if (!hasAnalyticsConsent() || !Object.keys(counts).length) return;
-    const body = JSON.stringify({ path, device, counts, consent: 'v2' });
+    if (!Object.keys(counts).length) return;
+    sendAnalytics('/api/ux', { path, device, counts });
     counts = {};
-    void fetch('/api/ux', {
-      method: 'POST', body, keepalive: true, credentials: 'omit', referrerPolicy: 'origin',
-      headers: { 'Content-Type': 'application/json' },
-    }).catch(() => {});
   }
   function record(event: MouseEvent) {
     if (!hasAnalyticsConsent() || clicks >= 40 || !(event.target instanceof Element)) return;

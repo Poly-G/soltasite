@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 import { hasAnalyticsConsent, ANALYTICS_STORAGE_KEY } from '@/components/cookie-consent';
+import { sendAnalytics } from './analytics-request';
 import { observePage } from './ux-counters';
 import { destinations } from '@/lib/ux';
 import { usePathname } from 'next/navigation';
@@ -82,20 +83,10 @@ function getAttribution(): Attribution | null {
   return value;
 }
 
-export function trackSearchEvent(eventName: string, requestId?: string) {
-  if (typeof window === 'undefined' || !allowedEvents.has(eventName) || !hasAnalyticsConsent()) return;
-  if (!destinations.includes(window.location.pathname)) return;
-  const attribution = getAttribution();
-  if (!attribution) return;
-  const path = window.location.pathname.slice(0, 500) || '/';
+function record(eventName: string, attribution: Attribution, requestId?: string) {
   const reference = crypto.randomUUID();
-  const body = {
-    consent: 'v2',
-    dedupeKey: `${eventName}:${reference}`,
-    eventName,
+  sendAnalytics('/api/search-events', {
     sessionId: attribution.sessionId,
-    requestId: requestId ?? null,
-    path,
     landingPath: attribution.landingPath,
     referrerHost: attribution.referrerHost,
     sourceGroup: attribution.sourceGroup,
@@ -104,16 +95,18 @@ export function trackSearchEvent(eventName: string, requestId?: string) {
     utmCampaign: attribution.utmCampaign,
     utmContent: attribution.utmContent,
     utmTerm: attribution.utmTerm,
-  };
-  void fetch('/api/search-events', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-    keepalive: true,
-    credentials: 'omit',
-    referrerPolicy: 'origin',
-  }).catch(() => {});
+    dedupeKey: `${eventName}:${reference}`,
+    eventName,
+    requestId: requestId ?? null,
+    path: window.location.pathname,
+  });
   return reference;
+}
+
+export function trackSearchEvent(eventName: string, requestId?: string) {
+  if (typeof window === 'undefined' || !allowedEvents.has(eventName) || !destinations.includes(window.location.pathname)) return;
+  const attribution = getAttribution();
+  if (attribution) return record(eventName, attribution, requestId);
 }
 
 export function SearchAttribution() {
@@ -123,10 +116,9 @@ export function SearchAttribution() {
     if (!destinations.includes(pathname)) return;
     let stop: ReturnType<typeof observePage>;
     function start() {
-      if (!hasAnalyticsConsent()) return;
       const attribution = getAttribution();
       if (!attribution) return;
-      trackSearchEvent('page_view');
+      record('page_view', attribution);
       if (attribution.utmSource !== 'internal_qa') stop = observePage(pathname);
     }
     function decline() {
@@ -146,7 +138,7 @@ export function SearchAttribution() {
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
-      if (!(target instanceof HTMLAnchorElement)) return;
+      if (!(target instanceof HTMLAnchorElement) || !hasAnalyticsConsent()) return;
       try {
         const url = new URL(target.href, window.location.href);
         if (target.hasAttribute('data-project-inquiry') && url.protocol === 'mailto:') {

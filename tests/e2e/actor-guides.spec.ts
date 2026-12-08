@@ -41,3 +41,20 @@ for (const width of [360, 900, 1440]) {
     }
   });
 }
+
+test('scrolling the guide leaves other pages unloaded until navigation', async ({ page }) => {
+  const prefetched: string[] = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.searchParams.has('_rsc')) prefetched.push(url.pathname);
+  });
+  await page.goto('/actor-website-vs-linktree');
+  await page.getByRole('button', { name: 'Decline', exact: true }).click();
+  const design = page.locator('footer a[href="/actor-website-design"]');
+  await design.scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  expect(prefetched).toEqual([]);
+  await design.click();
+  await expect(page).toHaveURL(/\/actor-website-design$/);
+  await expect(page.locator('main h1')).toBeVisible();
+});

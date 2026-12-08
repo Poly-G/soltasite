@@ -1,6 +1,6 @@
 import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import Image from 'next/image';
 import styles from './cost.module.css';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';

@@ -14,6 +14,12 @@ for (const width of [1440, 390, 375]) {
       await expect(page.locator('h1')).toBeVisible();
       const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
       expect(dimensions.scroll, route).toBeLessThanOrEqual(dimensions.width);
+      for (const image of await page.locator('img').all()) {
+        await image.evaluate(async (element: HTMLImageElement) => {
+          element.scrollIntoView({ behavior: 'instant' });
+          await element.decode();
+        });
+      }
       expect(await page.locator('img').evaluateAll(images => images.every(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)), route).toBeTruthy();
     }
     expect(failures).toEqual([]);
@@ -23,6 +29,7 @@ for (const width of [1440, 390, 375]) {
 test('FAQ expands on phone, galleries and fictional reel dialogs work', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Decline', exact: true }).click();
   const faq = page.locator('details.faq').first();
   await expect(faq).not.toHaveAttribute('open');
   await faq.locator('summary').click();

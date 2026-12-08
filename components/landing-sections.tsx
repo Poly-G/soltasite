@@ -1,6 +1,6 @@
 import { ProjectLink } from '@/components/project-link';
 import Image from "next/image";
-import Link from "next/link";
+import Link from '@/components/site-link';
 import { FaqList } from "@/components/faq-list";
 import { siteConfig } from "@/lib/site-config";
 

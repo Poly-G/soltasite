@@ -11,7 +11,7 @@
     "postbuild": "node scripts/submit-indexnow.mjs",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/server/*.test.ts tests/materials/*.test.ts tests/database/*.test.ts",
+    "test": "node --conditions=react-server --test tests/server/*.test.ts tests/materials/*.test.ts tests/database/*.test.ts",
     "test:e2e": "playwright test",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },

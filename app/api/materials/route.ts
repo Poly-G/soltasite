@@ -1,5 +1,5 @@
 import { commerceConfig } from '@/lib/server/config';
-import { checkDatabaseError, database } from '@/lib/server/clients';
+import { checkDatabaseError, database } from '@/lib/server/database';
 import { requirePaidOrder } from '@/lib/server/orders';
 import { verifyTurnstile } from '@/lib/server/antibot';
 import { verifyMaterialAssets } from '@/lib/server/storage';
@@ -16,11 +16,12 @@ export async function POST(request: Request) {
     const config = commerceConfig();
     requireOrigin(request, config.origin);
     const input = materialsInput.parse(await readJson(request, 96 * 1024));
-    await requirePaidOrder(input.orderId);
+    const db = database(config, deadline.signal);
+    await requirePaidOrder(input.orderId, config, db);
     await verifyTurnstile(input.turnstileToken, 'materials', config);
-    await verifyMaterialAssets(input.orderId, input.assets, config, deadline.signal);
+    await verifyMaterialAssets(input.orderId, input.assets, db, deadline.signal);
     deadline.signal.throwIfAborted();
-    const saved = await database(config, deadline.signal).rpc('soltasite_submit_materials', {
+    const saved = await db.rpc('soltasite_submit_materials', {
       p_order_id: input.orderId, p_request_id: input.requestId,
       p_fingerprint: fingerprint({ orderId: input.orderId, answers: input.answers, assets: input.assets }),
       p_answers: input.answers, p_assets: input.assets,

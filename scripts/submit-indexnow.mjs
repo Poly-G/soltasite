@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import pages from '../lib/public-pages.json' with { type: 'json' };
 
 if (process.env.VERCEL_ENV !== 'production') {
   console.log('IndexNow skipped outside production.');
@@ -9,19 +9,19 @@ const host = 'soltasite.com';
 const key = '9f4c2b1a7d6e5f308c1b2a3d4e5f6071';
 const keyLocation = `https://${host}/${key}.txt`;
 
-const sitemapSource = await readFile(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
-const paths = [...sitemapSource.matchAll(/canonicalUrl\('([^']+)'\)/g)].map((match) => match[1]);
-const urls = [...new Set(paths.map((path) => new URL(path, `https://${host}`).toString()))];
+const urls = pages.map(({ path }) => new URL(path, `https://${host}`).href);
+if (!urls.length || urls.some(url => new URL(url).origin !== `https://${host}`)) {
+  throw new Error('Invalid IndexNow URL list.');
+}
 
-if (!urls.length) throw new Error('No canonical URLs found in app/sitemap.ts.');
-
-const keyCheck = await fetch(keyLocation, { headers: { 'User-Agent': 'SoltaSite-IndexNow/1.0' } });
+const keyCheck = await fetch(keyLocation, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'SoltaSite-IndexNow/1.0' } });
 if (!keyCheck.ok) throw new Error(`IndexNow key file could not be verified: ${keyCheck.status}`);
 const keyBody = (await keyCheck.text()).trim();
 if (keyBody !== key) throw new Error('IndexNow key file did not match the configured key.');
 
 const response = await fetch('https://api.indexnow.org/indexnow', {
   method: 'POST',
+  signal: AbortSignal.timeout(10000),
   headers: { 'Content-Type': 'application/json; charset=utf-8' },
   body: JSON.stringify({ host, key, keyLocation, urlList: urls }),
 });

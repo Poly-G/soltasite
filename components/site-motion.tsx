@@ -1,10 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
 
 export function SiteMotion() {
-  const pathname = usePathname();
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>('.solta-site .rv');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,6 +21,6 @@ export function SiteMotion() {
     };
     reduce.addEventListener('change', onMotion);
     return () => { observer.disconnect(); reduce.removeEventListener('change', onMotion); };
-  }, [pathname]);
+  }, []);
   return null;
 }
