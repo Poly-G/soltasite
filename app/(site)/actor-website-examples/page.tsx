@@ -8,8 +8,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-examples',
-  title: '3 Actor Website Examples for Film, Commercials and Theatre | Solta Site',
-  description: 'Explore a working film actor’s portfolio and two demo sites for commercial and theatre actors. Compare how each presents headshots, reels, credits and contact details.',
+  title: '3 Actor Website Examples for Film and Stage | Solta Site',
+  description: 'Explore a real film actor’s portfolio and two demo sites. See where to put your reel, how to group stage credits and who to list for booking inquiries.',
   index: true,
 });
 
@@ -19,7 +19,7 @@ const examples = [
     label: 'Comedy and commercial · represented',
     image: '/assets/img/maya-7.jpg',
     alt: 'Bright actor website example for a comedy and commercial performer',
-    body: 'A bright, personality-led layout with the actor front and center, followed by reel, credits, headshots and representation.',
+    body: 'Maya’s opening portrait sets the tone for comedy and commercial work. Follow it with a short spot that shows your timing, then give casting a direct route to your agent.',
     href: '/examples/maya',
   },
   {
@@ -27,7 +27,7 @@ const examples = [
     label: 'Stage and screen · represented',
     image: '/assets/img/devon-7.jpg',
     alt: 'Minimal actor website example for a stage and screen performer',
-    body: 'A quieter editorial layout for a performer whose theatre and screen credits need room to breathe without hiding the reel.',
+    body: 'Devon’s layout gives stage credits room alongside screen work. Try listing the role, production and theatre together so a director can scan your experience before watching a scene.',
     href: '/examples/devon',
   },
 ];
@@ -77,7 +77,7 @@ export default function ActorWebsiteExamplesPage() {
                 <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>Keshia Sophia Jean</h2>
                 <p className="p">Actor · Independent film · Los Angeles and Las Vegas</p>
                 <p className="p">Keshia pairs her name with one headshot at the top. An agent can go straight to her reel, then open the gallery to compare four headshot looks before opening her full resume on Actors Access.</p>
-                <Link className="link" href="/examples/keshia-sophia-jean" target="_blank" rel="noopener noreferrer">View the site <span className="ar" aria-hidden="true">→</span></Link>
+                <Link className="link" href="/examples/keshia-sophia-jean" target="_blank" rel="noopener noreferrer">View Keshia’s portfolio <span className="ar" aria-hidden="true">→</span></Link>
               </div>
             </article>
             {examples.map((example) => (
@@ -96,7 +96,7 @@ export default function ActorWebsiteExamplesPage() {
                   <div className="cap">{example.label}</div>
                   <h2 style={{ fontSize: '34px', paddingTop: '8px' }}>{example.name}</h2>
                   <p className="p">{example.body}</p>
-                  <Link className="link" href={example.href}>Open the example <span className="ar" aria-hidden="true">→</span></Link>
+                  <Link className="link" href={example.href}>Explore {example.name}’s demo <span className="ar" aria-hidden="true">→</span></Link>
                 </div>
               </article>
             ))}
@@ -125,8 +125,8 @@ export default function ActorWebsiteExamplesPage() {
             <div className="cap">Choosing a direction</div>
             <h2 style={{ paddingTop: '10px' }}>Which layout fits your acting portfolio?</h2>
             <p className="lead">If you’re submitting for screen roles, put a clip near your headshot so someone who recognizes you can watch you act. For theatre submissions, leave room to scan roles, productions and venues. If you work across both, give your reel and stage credits separate links near the top.</p>
-            <p className="p">That is how Solta Site works: you send the materials, we build the site around the performer, and it goes live on your domain. You do not spend a weekend learning a website builder.</p>
-            <p className="p">Looking for the service itself? <Link href="/actor-website-design">See our actor website design service →</Link></p>
+            <p className="p">Have headshots and a résumé but no reel yet? Lead with your strongest photo and a short list of recent roles. Add a clip when you have one you’re proud to send.</p>
+            <p className="p">Want help choosing a layout? <Link href="/actor-website-design">See what’s included in a $499 actor website →</Link></p>
             <p className="p">Want the site to support name-based search too? <Link href="/actor-seo">Read the SEO for actors guide →</Link></p>
             <div className="ctas" style={{ paddingTop: '24px' }}>
               <ProjectLink />

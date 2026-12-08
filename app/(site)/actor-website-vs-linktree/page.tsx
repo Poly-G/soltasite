@@ -8,8 +8,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-vs-linktree',
-  title: 'Actor Website vs Linktree: Which Do You Need? | Solta Site',
-  description: 'Linktree is useful for routing people to several links. An actor website is better when you want your reel, headshots, credits, resume and contact in one professional destination.',
+  title: 'Actor Website vs Linktree for Casting Submissions | Solta Site',
+  description: 'See when a Linktree page is enough for your bio and when to send casting a direct link to your reel, headshots and résumé.',
   index: true,
 });
 
@@ -50,7 +50,7 @@ export default function ActorWebsiteVsLinktreePage() {
           <div style={{ maxWidth: '930px' }}>
             <div className="eyebrow">Actor website guide</div>
             <h1>Actor website vs Linktree: which one do you actually need?</h1>
-            <p className="lead">They solve different problems. Linktree is a link-in-bio page: it gives people one URL that routes them to several places. An actor website is the destination itself, where your reel, headshots, resume, credits and professional contact can live together.</p>
+            <p className="lead">If a casting notice asks for a reel, send the reel link. For an Instagram bio with several destinations, Linktree can work well. When an agent asks for your full portfolio, an actor website puts your reel, headshots, résumé and contact details together.</p>
           </div>
         </section>
 

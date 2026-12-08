@@ -9,8 +9,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-cost',
-  title: 'How Much Does an Actor Website Cost? | Solta Site',
-  description: 'Compare DIY and done-for-you actor website costs. See what Solta Site’s $499 build includes and what you could spend on your domain and updates after launch.',
+  title: 'Actor Website Cost: DIY vs. a $499 Build | Solta Site',
+  description: 'Compare subscriptions and custom quotes with a $499 actor website. Hosting and two updates a year are included. See what you pay separately for your domain.',
   index: true,
 });
 
@@ -34,7 +34,7 @@ export default function ActorWebsiteCostPage() {
           <div className={`wrap ${styles.heroGrid}`}>
             <div>
               <h1>How much does an actor website <span className="mark">cost?</span></h1>
-              <p className={styles.lead}>Solta Site builds and hosts your actor website for $499. Your domain is a separate expense.</p>
+              <p className={styles.lead}>Solta Site charges $499 once for the build, hosting and two updates each year. You pay for your domain separately. Compare that with a DIY subscription or a custom quote below.</p>
               <div className={styles.actions}>
                 <a className="btn" href="#compare">Compare your options ↓</a>
                 <Link className="link" href="/actor-website-design">Explore the $499 build</Link>

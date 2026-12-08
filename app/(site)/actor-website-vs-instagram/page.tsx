@@ -8,8 +8,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-vs-instagram',
-  title: 'Actor Website vs Instagram: Do You Need Both? | Solta Site',
-  description: 'Instagram is useful for discovery and ongoing activity. An actor website is better for presenting your reel, headshots, credits, resume and professional contact in one stable destination.',
+  title: 'Do Actors Need a Website If They Have Instagram? | Solta Site',
+  description: 'Compare an actor website with Instagram for sharing footage, listing credits and handling inquiries. See what to put in your bio and where to link it.',
   index: true,
 });
 
@@ -49,7 +49,7 @@ export default function ActorWebsiteVsInstagramPage() {
           <div style={{ maxWidth: '930px' }}>
             <div className="eyebrow">Actor website guide</div>
             <h1>Actor website vs Instagram: do you need both?</h1>
-            <p className="lead">They do different jobs. Instagram is useful for visibility, personality and ongoing activity. A dedicated actor website is better when someone needs your professional materials in one stable place: current headshots, reel, credits, resume and contact.</p>
+            <p className="lead">Use Instagram to share a new clip or a behind-the-scenes photo. When someone asks for your reel and résumé, give them one portfolio link they can open without scrolling through posts. Put that link in your bio and keep your latest work at the top of the page.</p>
           </div>
         </section>
 
