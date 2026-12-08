@@ -229,7 +229,7 @@ function MaterialsFormContents({ orderId, customerName, preview = false }: Mater
 
   if (phase === "received") return <div className="form-head" role="status" aria-live="polite">
     <div className="cap" style={{ fontWeight: 600 }}>Materials received</div><h1>You’re all set.</h1>
-    <p className="lead">Your materials and selected files are saved. Your review link arrives within 3 business days. Skipped something? Reply to your receipt email with it.</p>
+    <p className="lead">Your materials and selected files are saved. Your review link arrives within 3 business days. Skipped something? Email contact@soltasite.com for help.</p>
   </div>;
 
   return <>
@@ -317,7 +317,7 @@ function MaterialsFormContents({ orderId, customerName, preview = false }: Mater
       {previewNotice ? <p role="status" className="my-5 rounded-xl border border-black/20 bg-white px-4 py-3">{previewNotice}</p> : null}
       {progress ? <p role="status" aria-live="polite" className="my-5">{progress}</p> : null}
       <div className="form-foot"><button className="btn" type="submit" disabled={busy || !draftReady} style={{ padding: "19px 36px", fontSize: 18 }}>{busy ? "Sending…" : preview ? "Preview submission" : "Send it"} <span className="ar" aria-hidden="true">→</span></button>
-        <span className="cap">Your review link arrives within 3 business days. Skipped something? Reply to your receipt email with it.</span>
+        <span className="cap">Your review link arrives within 3 business days. Skipped something? Email contact@soltasite.com for help.</span>
       </div>
     </form>
   </>;

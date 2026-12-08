@@ -27,7 +27,10 @@ export function commerceConfig(env: Readonly<Record<string, string | undefined>>
   const turnstileSecret = env.TURNSTILE_SECRET_KEY ?? '';
   const orderAccessSecret = env.ORDER_ACCESS_SECRET ?? '';
   const turnstileHostnames = (env.TURNSTILE_ALLOWED_HOSTNAMES ?? '').split(',').map(x => x.trim()).filter(Boolean);
-  if (!stripeSecret.startsWith(live ? 'sk_live_' : 'sk_test_') ||
+  if ((env.VERCEL_ENV === 'production' && (!live || origin !== 'https://soltasite.com')) ||
+      (env.VERCEL_ENV === 'preview' && live) ||
+      !turnstileHostnames.includes(new URL(origin).hostname) ||
+      !(live ? /^(sk|rk)_live_/ : /^(sk|rk)_test_/).test(stripeSecret) ||
       !/^sb_secret_\S+$/.test(supabaseSecret) || !/^whsec_\S+$/.test(stripeWebhookSecret) ||
       !/^price_[A-Za-z0-9]+$/.test(stripePriceId) || turnstileSecret.length < 10 ||
       orderAccessSecret.length < 32 || !turnstileHostnames.length ||
