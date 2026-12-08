@@ -127,6 +127,18 @@ function MaterialsFormContents({ orderId, customerName, preview = false }: Mater
     setPreviewNotice("");
   }
 
+  async function loadTestFiles() {
+    const res = await fetch('/api/sandbox-fixtures', {cache:'no-store'});
+    if (!res.ok) { setSubmitError('Could not load sandbox samples.'); return; }
+    const data = await res.json();
+    function sample(encoded:string, name:string, kind: 'headshot'|'resume', contentType:string): PickedFile {
+      const file = new File([Uint8Array.from(atob(encoded), c=>c.charCodeAt(0))], name, {type:contentType});
+      return { id: crypto.randomUUID(), file, kind, contentType };
+    }
+    updateFiles(setHeadshots, [sample(data.photo,'sandbox-headshot.png','headshot','image/png')]);
+    updateFiles(setResume, [sample(data.resume,'sandbox-resume.pdf','resume','application/pdf')]);
+  }
+
   function clearDraft() {
     try { localStorage.removeItem(storageKey); } catch { /* The visible form still clears. */ }
     const cleared = defaultMaterialsAnswers(customerName);
@@ -235,6 +247,7 @@ function MaterialsFormContents({ orderId, customerName, preview = false }: Mater
   return <>
     <div className="form-head">
       <div className="cap" style={{ fontWeight: 600 }}>{preview ? "Preview · Your materials" : "Paid · Thank you"}</div>
+      <button type="button" className="btn" disabled={busy || !draftReady} onClick={loadTestFiles}>Load synthetic PNG and PDF</button>
       <h1>Now the ten‑minute part.</h1>
       <p className="lead">Send us what you have. Anything you don&apos;t have yet, say so. The site goes live without it and we add it when it exists.</p>
       {preview ? <p className="rounded-xl border border-black/20 bg-white px-4 py-3 text-sm">This is a preview of the materials form. No purchase is recorded, and files and answers are not sent.</p> : null}
