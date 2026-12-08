@@ -12,11 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-examples'),
-      lastModified: '2026-11-30',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/actor-website-cost'),
-      lastModified: '2026-12-01',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/what-to-put-on-an-actor-website'),
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-vs-linktree'),
-      lastModified: '2026-11-04',
+      lastModified: '2026-12-07',
     },
     {
       url: canonicalUrl('/acting-portfolio-website'),
@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: canonicalUrl('/actor-website-vs-instagram'),
-      lastModified: '2026-11-05',
+      lastModified: '2026-12-07',
     },
   ];
 
