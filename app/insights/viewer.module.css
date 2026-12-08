@@ -21,3 +21,9 @@
 .depth progress { flex: 1; min-width: 0; accent-color: #354f8f; }
 .row { overflow-wrap: anywhere; }
 @media(max-width: 730px) { .layout { grid-template-columns: minmax(0,1fr); gap: 12px; } .bar { flex-wrap: wrap; } }
+.page summary { color: #354f8f; font-weight: 650; cursor: pointer; }
+.page details { margin: 16px 0; }
+.page details textarea { height: 96px; }
+.scroll table { min-width: 980px; }
+.scroll td:first-child { overflow-wrap: anywhere; min-width: 150px; }
+.scroll td:nth-child(n+3) { text-align: center; font-variant-numeric: tabular-nums; }

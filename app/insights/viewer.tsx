@@ -9,12 +9,68 @@ const schema = z.array(z.object({
   since: z.iso.date(), through: z.iso.date(),
   traffic: z.array(z.object({
     path: z.string(), source: z.string(), visits: count, service_visits: count, drafts: count, purchases: count,
+    inquiry_groups: z.array(z.array(z.string().regex(/^[a-f0-9]{64}$/))).optional(),
+    checkout_visits: count.optional(), submissions: count.optional(), stripe_sessions: count.optional(),
   })),
   heatmaps: z.array(z.object({
     path: z.string(), device: z.string(), metrics: z.record(z.string(), count),
   })),
 })).length(1);
 type Report = z.infer<typeof schema>[number];
+
+async function digest(ref: string) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ref));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function Conversions({ traffic }: { traffic: Report['traffic'] }) {
+  const [received, setReceived] = useState<Set<string>>();
+  const [invalid, setInvalid] = useState(false);
+  const current = traffic.every(row => row.inquiry_groups !== undefined);
+  const known = new Set(traffic.flatMap(row => row.inquiry_groups?.flat() ?? []));
+  async function match(form: HTMLFormElement) {
+    const refs = String(new FormData(form).get('refs')).toLowerCase().trim().split(/[\s,]+/);
+    if (!refs.every(ref => z.uuid().safeParse(ref).success)) {
+      setInvalid(true);
+      setReceived(undefined);
+      return;
+    }
+    setReceived(new Set(await Promise.all(refs.map(digest))));
+    setInvalid(false);
+    form.reset();
+  }
+  if (!traffic.length) return <p>No attributed activity in this report.</p>;
+  return <>
+    <p>Each column counts consenting sessions by first page and source. One session can take several actions. Google includes AI search visits when the referrer is Google. Use Search Console for the AI breakdown.</p>
+    {current ? <>
+      {known.size > 0 && <details>
+        <summary>Match received inquiries to email clicks</summary>
+        <form onSubmit={event => { event.preventDefault(); void match(event.currentTarget); }}>
+          <label htmlFor="refs">Received inquiry references</label>
+          <p>Paste only the code inside each [ref …] from a genuine inquiry, one per line. Leave out names, messages and replies. Matching happens in this tab.</p>
+          <textarea name="refs" id="refs" required autoComplete="off" spellCheck={false} maxLength={40000} />
+          <button>Match references</button>
+          {invalid && <p role="alert">Use only the 36-character reference codes.</p>}
+          {received && <p role="status">{[...received].filter(ref => known.has(ref)).length} of {received.size} distinct references matched this report.</p>}
+        </form>
+      </details>}
+    </> : <p>Older export. Run the latest report to match inquiries and check live purchases.</p>}
+    <div className={styles.scroll} tabIndex={0} role="region" aria-label="Conversion details">
+      <table>
+        <thead><tr>{['Landing page','Source','Visits','Saw service','Inquiry clicks','Received','Checkout visits','Submitted','Stripe sessions',current ? 'Paid' : 'Legacy purchases'].map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+        <tbody>{traffic.map(r => {
+          const matches = received && r.inquiry_groups?.filter(group => group.some(ref => received.has(ref))).length;
+          return <tr key={r.path + ':' + r.source}>
+            <td>{r.path}</td><td>{r.source}</td><td>{r.visits}</td><td>{r.service_visits}</td>
+            <td>{r.drafts}</td><td>{matches ?? '—'}</td><td>{r.checkout_visits ?? '—'}</td>
+            <td>{r.submissions ?? '—'}</td><td>{r.stripe_sessions ?? '—'}</td><td>{r.purchases}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+    </div>
+    <small>Received counts sessions matched to the references you supplied. A dash means unverified or unavailable. Checkout activity requires online checkout. {current && 'Paid requires a confirmed live order and excludes refunded orders. Payments arranged by email are outside this count.'}</small>
+  </>;
+}
 
 export function Insights() {
   const [report, setReport] = useState<Report>();
@@ -46,12 +102,7 @@ export function Insights() {
     </> : <>
       <div className={styles.bar}><p>{report.since} to {report.through} · Pacific time · Internal QA excluded</p><button onClick={() => setReport(undefined)}>Clear report</button></div>
       <h2>Search and inquiries</h2>
-      <p>Counts are sessions grouped by landing page and source. An inquiry click opens an email draft. Only a received message confirms an inquiry.</p>
-      <div className={styles.scroll}><table>
-        <thead><tr>{['Landing page','Source','Visits','Saw design service','Inquiry clicks¹','Purchases¹'].map(h => <th key={h}>{h}</th>)}</tr></thead>
-        <tbody>{report.traffic.map(r => <tr key={r.path + ':' + r.source}><td>{r.path}</td><td>{r.source}</td><td>{r.visits}</td><td>{r.service_visits}</td><td>{r.drafts}</td><td>{r.purchases}</td></tr>)}</tbody>
-      </table></div>
-      <small>¹ Sessions with at least one such action. A visit can include several actions in any order.</small>
+      <Conversions traffic={report.traffic} />
       <h2>Clicks and scroll depth</h2>
       {!report.heatmaps.length ? <p>No heatmap data in this period. Collection starts with new opt-ins.</p> : <>
         <label htmlFor="segment">Page and screen size</label>

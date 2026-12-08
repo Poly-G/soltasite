@@ -9,8 +9,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-vs-linktree',
-  title: 'Actor Website vs Linktree for Casting Submissions | Solta Site',
-  description: 'See when a Linktree page is enough for your bio and when to send casting a direct link to your reel, headshots and résumé.',
+  title: 'Actor Website vs Linktree: What Should You Send Casting?',
+  description: 'Reel request, agent introduction or Instagram bio? See which link to share in each situation and how to use Linktree alongside an actor website.',
   index: true,
 });
 
@@ -27,7 +27,7 @@ export default function ActorWebsiteVsLinktreePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Actor Website vs Linktree: Which Do You Need?',
+    headline: 'Actor Website vs Linktree: What Should You Send Casting?',
     description: 'A practical comparison of Linktree and a dedicated actor website for reels, headshots, resumes, credits and professional contact.',
     mainEntityOfPage: `${siteConfig.origin}/actor-website-vs-linktree`,
     publisher: { '@id': `${siteConfig.origin}/#organization` },
@@ -60,12 +60,15 @@ export default function ActorWebsiteVsLinktreePage() {
         </GuideIntro>
 
         <section className="wrap sec">
-          <div style={{ maxWidth: '900px' }}>
-            <div className="card pad dark">
-              <div className="cap">The short answer</div>
-              <h2 style={{ paddingTop: '10px' }}>Send a list of links or show the work in one place.</h2>
-              <p className="p">If most people find you through Instagram or TikTok and you mainly need one place to send them to IMDb, Actors Access, your reel and your socials, Linktree can do that well. If you want one professional page someone can open after searching your name, reading your resume or getting referred to you, a dedicated actor website is the stronger fit.</p>
-            </div>
+          <div className="cap">Three common requests</div>
+          <h2>Which link should I send?</h2>
+          <div className="guide-list">
+            <div><h3>“Send a 60-second comedy clip.”</h3>
+              <p className="p">Follow the submission instructions first. If links are allowed, send the clip directly. Open it in a private browser window to check that casting can watch without signing in.</p></div>
+            <div><h3>“Can I see your work?”</h3>
+              <p className="p">Send your portfolio. In <Link href="/examples/keshia-sophia-jean">Keshia’s film portfolio</Link>, an agent can start with her reel, check her headshots and find her résumé from one page.</p></div>
+            <div><h3>“Where can I get tickets?”</h3>
+              <p className="p">Put the ticket link first on Linktree while the show is running. Keep your portfolio underneath so someone who enjoyed the show can find your work later.</p></div>
           </div>
         </section>
 
@@ -137,42 +140,9 @@ export default function ActorWebsiteVsLinktreePage() {
           <div className="wrap sec">
             <div style={{ maxWidth: '940px' }}>
               <div className="cap">You can use both</div>
-              <h2 style={{ paddingTop: '10px' }}>They do not have to compete.</h2>
-              <p className="lead">A practical setup is to use your actor website as the main professional destination, then use Linktree when you need a social-specific menu of links. Your Linktree can point to the website, and the website can still link to IMDb, casting profiles and social accounts.</p>
-              <p className="p">The important part is deciding which URL you want someone to remember after they meet you, see your work or search your name. For most actors with solid materials, that should usually be the domain you control.</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap sec">
-          <div style={{ maxWidth: '900px' }}>
-            <div className="cap">If you only build one</div>
-            <h2 style={{ paddingTop: '10px' }}>Choose based on the job you need the page to do.</h2>
-            <div className="cols2" style={{ marginTop: '36px' }}>
-              <div className="card pad">
-                <h3>Choose Linktree if...</h3>
-                <p className="p">You mainly need a fast social bio hub, you are still building your acting materials, or your priority is routing visitors to several other platforms.</p>
-              </div>
-              <div className="card pad dark">
-                <h3>Choose an actor website if...</h3>
-                <p className="p">You already have headshots, footage, credits or training and want one page that presents you professionally without making the visitor assemble the picture themselves.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap sec" style={{ paddingTop: 0 }}>
-          <div style={{ maxWidth: '900px' }}>
-            <div className="cap">Keep going</div>
-            <h2 style={{ paddingTop: '10px' }}>Build the rest of the decision from here.</h2>
-            <div className="ctas" style={{ paddingTop: '24px' }}>
-              <Link className="link" href="/do-actors-need-a-website">Do actors need a website? <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/what-to-put-on-an-actor-website">Actor website checklist <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-website-examples">Actor website examples <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-website-builder">Builder vs done-for-you <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-website-cost">Actor website cost <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-seo">SEO for actors <span className="ar" aria-hidden="true">→</span></Link>
-              <Link className="link" href="/actor-website-vs-instagram">Actor website vs Instagram <span className="ar" aria-hidden="true">→</span></Link>
+              <h2 style={{ paddingTop: '10px' }}>Keep one permanent link on your résumé.</h2>
+              <p className="lead">Print your own domain on your résumé and put it in your email signature. Use your social bio for links that change with each project. That way, an old résumé can still lead someone to your newest reel.</p>
+              <p className="p"><Link href="/actor-website-cost">Compare two years of website costs</Link> or <Link href="/actor-website-examples">open three actor portfolios</Link>.</p>
             </div>
           </div>
         </section>
@@ -187,7 +157,7 @@ export default function ActorWebsiteVsLinktreePage() {
           <div className="close">
             <div className="circ"></div>
             <div className="in">
-              <h2>Want the professional destination without building it yourself?</h2>
+              <h2>Want one link for your acting work?</h2>
               <p className="lead">Solta Site builds your actor website around your headshots, reel, resume, credits and contact, puts it on your domain and includes hosting for $499 once.</p>
               <div className="ctas">
                 <ProjectLink />

@@ -105,3 +105,25 @@ test('marketing pages and privacy choices fit narrow screens', async ({page}) =>
     }
   }
 });
+
+test('received inquiries match locally once per session, separately from payment', async ({ page }) => {
+  const events = await observe(page);
+  const refs = ['1e25162e-114d-4fef-ac66-17984dbe87c8','c54f534b-99da-4e12-b2b5-e482ab373896'];
+  const { createHash } = await import('node:crypto');
+  const hashes = refs.map(r => createHash('sha256').update(r).digest('hex'));
+  await page.goto('/insights');
+  await page.getByLabel('Report data').fill(JSON.stringify([{since:'2026-11-10',through:'2026-12-07',heatmaps:[],
+    traffic:[{path:'/actor-website-cost',source:'google',visits:5,service_visits:3,drafts:2,purchases:0,
+      inquiry_groups:[hashes],checkout_visits:2,submissions:1,stripe_sessions:1}]}]));
+  await page.getByRole('button',{name:'View report'}).click();
+  const cells = page.locator('tbody td');
+  await expect(cells.nth(5)).toHaveText('—');
+  await page.getByText('Match received inquiries to email clicks').click();
+  await page.getByLabel('Received inquiry references').fill([...refs, refs[0]].join('\n'));
+  await page.getByRole('button',{name:'Match references'}).click();
+  await expect(page.getByRole('status')).toContainText('2 of 2');
+  await expect(cells).toHaveText(['/actor-website-cost','google','5','3','2','1','2','1','1','0']);
+  await page.getByRole('button',{name:'Clear report'}).click();
+  await expect(page.getByLabel('Report data')).toHaveValue('');
+  expect(events).toEqual([]);
+});

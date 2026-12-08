@@ -33,3 +33,4 @@
   .options { gap: 12px; }
   .sample { max-width: 480px; }
 }
+.explanation { max-width: 72ch; margin-top: 18px; font-size: 18px; line-height: 1.55; }
