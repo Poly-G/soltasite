@@ -73,3 +73,19 @@ test('search pages show the same portfolio links and costs they describe', async
   await page.goto('/actor-website-vs-linktree');
   await expect(page.locator('main a[href="/examples/keshia-sophia-jean"]')).toBeVisible();
 });
+
+for (const width of [360, 1440]) {
+  test(`builder alternatives and pricing work without JavaScript at ${width}px`, async ({browser}) => {
+    const page = await browser.newPage({javaScriptEnabled:false, viewport:{width,height:900}});
+    await page.goto('/actor-website-builder');
+    await page.locator('main a[href="/best-website-builder-for-actors#alternatives"]').click();
+    await expect(page.locator('#alternatives')).toBeInViewport();
+    await expect(page.locator('main article')).toHaveCount(4);
+    await expect(page.locator('#compare-builders')).toContainText('$38 for two years');
+    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://soltasite.com/best-website-builder-for-actors');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('#alternatives a[href="/actor-website-cost#compare"]').click();
+    await expect(page.locator('#compare')).toBeInViewport();
+    await page.close();
+  });
+}

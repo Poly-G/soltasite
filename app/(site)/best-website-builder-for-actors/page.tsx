@@ -11,7 +11,7 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata: Metadata = createPageMetadata({
   path: '/best-website-builder-for-actors',
   title: 'Best Website Builder for Actors? 4 Compared | Solta Site',
-  description: 'Compare Wix, Squarespace, Carrd and Web For Actors for reels, headshots and credits. Try three quick edits before you commit to a subscription.',
+  description: 'Compare Wix and Squarespace with Carrd and Web For Actors. Choose a one-page reel, a portfolio of productions or a site that imports your credits.',
   index: true,
 });
 
@@ -19,7 +19,7 @@ const builders = [
   {
     name: 'Web For Actors', fit: 'Keeping credits current',
     detail: 'Start here if your résumé changes after every booking. The free site can import your credits, headshots and reels. A paid plan lets you connect your domain.',
-    tradeoff: 'Check the plan if you also need email or a separate coaching business.',
+    tradeoff: 'Check the renewal price before subscribing. Web For Actors runs limited-time promotions.',
     test: 'Compare an imported credit with the role and billing on your résumé.',
   },
   {
@@ -36,7 +36,7 @@ const builders = [
   },
   {
     name: 'Carrd', fit: 'A simple one-page website',
-    detail: 'Put a headshot, a reel, a résumé link and your contact details on one page. Pro Standard supports custom domains and contact forms.',
+    detail: 'Put a headshot, a reel, a résumé link and your contact details on one page. Pro Standard includes custom domains and forms. At $19 a year, that’s $38 for two years if the rate stays the same. You buy the domain separately.',
     tradeoff: 'A long list of productions or several reels can make one page hard to skim.',
     test: 'Open the page on a phone. Can someone play your reel and reach your agent without hunting?',
   },
@@ -59,7 +59,7 @@ export default function BestWebsiteBuilderForActorsPage() {
       'https://www.webforactors.com/plans',
       'https://support.squarespace.com/hc/en-us/articles/210295778-Building-a-portfolio-site',
       'https://www.wix.com/website-template/view/html/2312',
-      'https://carrd.co/pro',
+      'https://carrd.com/pro',
     ],
   };
 
@@ -72,9 +72,10 @@ export default function BestWebsiteBuilderForActorsPage() {
           <div className={`wrap ${styles.hero}`}>
             <div>
               <h1>What’s the best website builder for <span className="mark">actors?</span></h1>
-              <p>Compare four ways to put your reel, headshots and credits online. Start with the part of your portfolio you’ll update most often.</p>
+              <p>For one headshot, a reel and a contact link, start with Carrd. For imported credits, try Web For Actors. Choose Squarespace for a page per production, or Wix if you also teach classes.</p>
               <div className={styles.actions}>
                 <a className="link" href="#compare-builders">Compare four builders ↓</a>
+                <a className="link" href="#alternatives">Switching from Wix or Squarespace? ↓</a>
                 <Link className="link" href="/actor-website-design">Hire an actor website designer for $499 →</Link>
               </div>
             </div>
@@ -91,7 +92,7 @@ export default function BestWebsiteBuilderForActorsPage() {
         </section>
         <section id="compare-builders" className={`wrap ${styles.section}`}>
           <h2>Four builders, side by side</h2>
-          <p className={styles.deck}>We used each provider’s published features to compare how it handles everyday portfolio updates.</p>
+          <p className={styles.deck}>We reviewed each provider’s published features. The editing tasks below are tests you can try with your own materials.</p>
           <div className={styles.grid}>
             {builders.map((builder) => (
               <article key={builder.name} className={styles.builder}>
@@ -112,11 +113,26 @@ export default function BestWebsiteBuilderForActorsPage() {
             ))}
           </div>
         </section>
+        <section id="alternatives" className={`wrap ${styles.switching}`}>
+          <h2>What’s a good alternative to Wix or Squarespace for actors?</h2>
+          <div className={styles.grid}>
+            <div>
+              <h3>If you’re leaving Wix</h3>
+              <p>If you only use your acting résumé page, try rebuilding it in Carrd. Put your best scene beside your headshot and give your agent a clear contact link. If students book classes through your site, test that booking process before you switch.</p>
+            </div>
+            <div>
+              <h3>If you’re leaving Squarespace</h3>
+              <p>If you’re tired of updating a page for every production, try importing your credits into Web For Actors. Check that the newest role and billing are correct. If each project needs its own gallery, keeping your current layout may save you work.</p>
+            </div>
+          </div>
+          <p className={styles.check}><strong>Before you cancel your old plan,</strong> save your original photos and résumé, check who manages your domain and email, and open the links on your casting profiles. Test those same links on your phone after the move.</p>
+          <Link className="link" href="/actor-website-cost#compare">Compare two years of fees with a $499 build →</Link>
+        </section>
         <section className="band">
           <div className={`wrap ${styles.service}`}>
             <div>
               <h2>Prefer to have your site built for you?</h2>
-              <p>Solta Site builds your actor website for $499 once, with hosting included. See how Keshia Sophia Jean brings her reel, four headshot looks and Actors Access résumé together on one site.</p>
+              <p>Solta Site builds your actor website for $499 once. Hosting and two updates a year are included. You pay for your domain separately. See how Keshia Sophia Jean brings her reel, four headshot looks and Actors Access résumé together on one site.</p>
               <div className={styles.actions}>
                 <ProjectLink />
                 <Link className="link" href="/actor-website-design">Explore the $499 actor website design package →</Link>
@@ -139,12 +155,12 @@ export default function BestWebsiteBuilderForActorsPage() {
           </div>
         </nav>
 
-        <SourceList reviewed="November 30, 2026" sources={[
+        <SourceList reviewed="December 7, 2026" sources={[
           { name: 'Web For Actors', href: 'https://www.webforactors.com/', note: 'Actor-specific website builder that imports credits, headshots and reels and offers a free starter site.' },
           { name: 'Web For Actors premium plans', href: 'https://www.webforactors.com/plans', note: 'Documents custom-domain, email and paid-plan features.' },
           { name: 'Squarespace portfolio websites', href: 'https://support.squarespace.com/hc/en-us/articles/210295778-Building-a-portfolio-site', note: 'Squarespace explains how to organize projects and images in a portfolio.' },
           { name: 'Wix personal website templates', href: 'https://www.wix.com/website-template/view/html/2312', note: 'Wix includes an Acting Resume template for actors, performers and models with video, gallery and contact features.' },
-          { name: 'Carrd Pro features', href: 'https://carrd.co/pro', note: 'Carrd lists custom domain and form support by plan.' },
+          { name: 'Carrd Pro features', href: 'https://carrd.com/pro', note: 'Carrd lists custom domain and form support by plan.' },
         ]} />
       </main>
       <SiteFooter />

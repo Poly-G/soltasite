@@ -79,12 +79,12 @@ export default function ActorWebsiteCostPage() {
           <div><h2>When does DIY cost less?</h2><p>At $20 a month you’d spend $480 in two years, saving $19 if you build and maintain the site yourself. At $21 a month you’d spend $504. Check whether each quote includes the same hosting, updates and domain costs.</p>
             <nav aria-label="Actor website guides" className={styles.links}>
               <Link href="/actor-website-builder">DIY vs. done-for-you</Link>
-              <Link href="/best-website-builder-for-actors">Compare website builders</Link>
+              <Link href="/best-website-builder-for-actors">Compare Wix, Squarespace, Carrd and Web For Actors</Link>
               <Link href="/what-to-put-on-an-actor-website">Materials checklist</Link>
               <Link href="/actor-website-vs-linktree">Actor website vs. Linktree</Link>
             </nav>
           </div>
-          <div className={styles.contact}><h2>Want us to build it?</h2><p>Tell us whether you have a domain and which reel, credits or headshots you want to feature.</p><div className={styles.actions}><ProjectLink /><Link className="link" href="/actor-website-examples">See actor portfolios</Link></div></div>
+          <div className={styles.contact}><h2>Want us to build it?</h2><p>Pay $499 once, then send your headshots, résumé and reel. We’ll build the site and send you a preview for feedback.</p><div className={styles.actions}><ProjectLink /><Link className="link" href="/actor-website-examples">See actor portfolios</Link></div></div>
         </section>
       </main>
       <SiteFooter />

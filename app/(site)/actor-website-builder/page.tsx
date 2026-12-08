@@ -74,7 +74,7 @@ export default function ActorWebsiteBuilderPage() {
                 </div>
                 <div className="card pad">
                   <h3>Fast publishing</h3>
-                  <p className="p">Many specialized tools can publish a basic actor site quickly, sometimes using imported credits or prebuilt performer layouts.</p>
+                  <p className="p">Already have credits online? Web For Actors can import them. For a one-page reel and contact link, try Carrd. <Link href="/best-website-builder-for-actors#alternatives">See how they compare with Wix and Squarespace</Link>.</p>
                 </div>
                 <div className="card pad">
                   <h3>Self-service updates</h3>
