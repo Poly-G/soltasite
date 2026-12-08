@@ -1,6 +1,6 @@
 import { AnalyticsChoices } from '@/components/cookie-consent';
 import { ProjectLink } from '@/components/project-link';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { siteConfig } from '@/lib/site-config';
 
 export function Logo({ dark = false }: { dark?: boolean }) {
@@ -16,10 +16,56 @@ export function SiteHeader({ mode = 'landing' }: { mode?: 'landing' | 'checkout'
   </header>;
 }
 
+const resources = [
+  ['/do-actors-need-a-website', 'Do actors need a website?'],
+  ['/what-to-put-on-an-actor-website', 'Website checklist'],
+  ['/actor-website-examples', 'Examples'],
+  ['/acting-portfolio-website', 'Portfolio guide'],
+  ['/best-website-builder-for-actors', 'Best builders'],
+  ['/what-casting-directors-need-from-actor-website', 'Casting guide'],
+  ['/actor-website-vs-instagram', 'Website vs Instagram'],
+  ['/actor-seo', 'SEO for actors'],
+  ['/actor-website-design', 'Website design'],
+] as const;
+
+const legal = [
+  ['/privacy', 'Privacy'],
+  ['/accessibility', 'Accessibility'],
+  ['/terms', 'Terms'],
+] as const;
+
 export function SiteFooter({ compact = false }: { compact?: boolean }) {
-  const mail = <a href={`mailto:${siteConfig.contactEmail}`} className="underline">{siteConfig.contactEmail}</a>;
-  if (compact) return <footer className="ink"><div className="wrap footbar"><span>soltasite.com · {mail}</span><span><AnalyticsChoices /> · <Link href="/privacy">Privacy</Link> · <Link href="/accessibility">Accessibility</Link> · <Link href="/terms">Terms</Link> · © 2026 {siteConfig.name}</span></div></footer>;
-  return <footer className="ink"><div className="wrap foot"><Logo dark /><div className="tag">soltasite.com · Actor websites, built for you.</div><a className="mail" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a><nav className="links" aria-label="Actor resources"><Link href="/do-actors-need-a-website">Do actors need a website?</Link><Link href="/what-to-put-on-an-actor-website">Website checklist</Link><Link href="/actor-website-examples">Examples</Link><Link href="/acting-portfolio-website">Portfolio guide</Link><Link href="/best-website-builder-for-actors">Best builders</Link><Link href="/what-casting-directors-need-from-actor-website">Casting guide</Link><Link href="/actor-website-vs-instagram">Website vs Instagram</Link><Link href="/actor-seo">SEO for actors</Link><Link href="/actor-website-design">Website design</Link></nav><nav className="links" aria-label="Legal"><AnalyticsChoices /><Link href="/privacy">Privacy</Link><Link href="/accessibility">Accessibility</Link><Link href="/terms">Terms</Link></nav><div className="copy">© 2026 {siteConfig.name}</div></div></footer>;
+  const mail = <a className={compact ? 'underline' : 'mail'} href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>;
+  const copyright = <>© 2026 {siteConfig.name}</>;
+  if (compact) return (
+    <footer className="ink">
+      <div className="wrap footbar">
+        <span>soltasite.com · {mail}</span>
+        <span>
+          <AnalyticsChoices />
+          {legal.map(([href, label]) => <span key={href}> · <Link href={href}>{label}</Link></span>)}
+          {' · '}{copyright}
+        </span>
+      </div>
+    </footer>
+  );
+  return (
+    <footer className="ink">
+      <div className="wrap foot">
+        <Logo dark />
+        <div className="tag">soltasite.com · Actor websites, built for you.</div>
+        {mail}
+        <nav className="links" aria-label="Actor resources">
+          {resources.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <nav className="links" aria-label="Legal">
+          <AnalyticsChoices />
+          {legal.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <div className="copy">{copyright}</div>
+      </div>
+    </footer>
+  );
 }
 
 export function StickyStart() {

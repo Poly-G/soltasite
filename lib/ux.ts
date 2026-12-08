@@ -1,10 +1,7 @@
-// Only public editorial pages are eligible for heatmaps. Never collect URL parameters or DOM text.
-export const publicPages = [
-  '/', '/actor-website-examples', '/actor-website-cost', '/what-to-put-on-an-actor-website',
-  '/do-actors-need-a-website', '/actor-website-design', '/actor-website-builder', '/actor-seo',
-  '/actor-website-vs-linktree', '/acting-portfolio-website', '/best-website-builder-for-actors',
-  '/what-casting-directors-need-from-actor-website', '/actor-website-vs-instagram',
-];
+import pages from './public-pages.json' with { type: 'json' };
+
+// Adding a sitemap route does not enroll it in heatmaps without an explicit flag.
+export const publicPages = pages.filter(page => page.heatmap === true).map(page => page.path);
 export const destinations = [...publicPages, '/examples/maya', '/examples/devon', '/examples/keshia-sophia-jean', '/start'];
 export const uxMetrics = new Set([
   'view', 'reach25', 'reach50', 'reach75', 'reach90', 'jump', 'email', 'outside', 'control', 'background',

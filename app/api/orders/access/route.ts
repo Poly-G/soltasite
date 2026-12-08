@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const config = commerceConfig();
     const id = new URL(request.url).searchParams.get('session_id') ?? '';
     let order;
-    try { order = await loadPaidOrder(id); }
+    try { order = await loadPaidOrder(id, config); }
     catch (error) {
       if (!(error instanceof ApiError) || error.code !== 'payment_pending') throw error;
     }
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
       return NextResponse.redirect(pending, { status: 303, headers: PRIVATE_HEADERS });
     }
     const response = NextResponse.redirect(new URL('/thanks', config.origin), { status: 303, headers: PRIVATE_HEADERS });
-    response.cookies.set(createOrderAccessCookie(order.id));
+    response.cookies.set(createOrderAccessCookie(order.id, config));
     return response;
   } catch (error) { return errorResponse(error); }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { redirect } from 'next/navigation';
 import { MaterialsForm } from '@/components/materials/materials-form';
 import { SiteHeader, SiteFooter } from '@/components/site-shell';

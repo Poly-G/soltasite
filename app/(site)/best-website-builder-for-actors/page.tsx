@@ -2,7 +2,7 @@ import { ProjectLink } from '@/components/project-link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import styles from './comparison.module.css';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
 import { SourceList } from '@/components/source-list';
 import { createPageMetadata } from '@/lib/seo';

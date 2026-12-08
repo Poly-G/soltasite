@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/components/site-link';
 import './actor-guide.css';
 
 type GuideProps = {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from '@/components/site-link';
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
 import { CheckoutForm } from "@/components/checkout-form";
 import { siteConfig } from "@/lib/site-config";
