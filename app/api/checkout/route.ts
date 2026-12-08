@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       automatic_tax: { enabled: false }, allow_promotion_codes: false,
       line_items: [{ price: config.stripePriceId, quantity: 1 }],
       customer_email: input.email, client_reference_id: input.requestId,
-      ...checkoutAttribution(input.requestId, config.origin),
+      ...checkoutAttribution(input.requestId, config.origin, config.live ? input.email : undefined),
       success_url: `${config.origin}/api/orders/access?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${config.origin}/start?checkout=cancelled`,
     }, { idempotencyKey: `${SOURCE_SYSTEM}:checkout:${input.requestId}` });

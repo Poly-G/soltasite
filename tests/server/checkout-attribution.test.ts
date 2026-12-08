@@ -34,3 +34,11 @@ test('browser input cannot replace the site or payment attribution', () => {
     assert.equal(checkoutInput.safeParse({ ...customer, ...override }).success, false);
   }
 });
+
+test('only a supplied receipt address goes on the payment and never into metadata', () => {
+  const email = 'qa@example.test';
+  assert.equal(checkoutAttribution(requestId, 'https://preview.example').payment_intent_data.receipt_email, undefined);
+  const live = checkoutAttribution(requestId, 'https://soltasite.com', email);
+  assert.equal(live.payment_intent_data.receipt_email, email);
+  assert.ok(!JSON.stringify([live.metadata, live.payment_intent_data.metadata]).includes(email));
+});

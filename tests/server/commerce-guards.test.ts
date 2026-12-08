@@ -55,3 +55,15 @@ test('unexpected provider errors never disclose secrets or personal information'
   const text = await response.text();
   assert.doesNotMatch(text, /sk_test|customer@example/);
 });
+
+test('production allows only canonical live checkout, preview only test, with matching widget hosts', () => {
+  const live = { ...fixture, VERCEL_ENV: 'production', SOLTASITE_APP_ORIGIN: 'https://soltasite.com',
+    TURNSTILE_ALLOWED_HOSTNAMES: 'soltasite.com,www.soltasite.com', SOLTASITE_STRIPE_MODE: 'live',
+    STRIPE_SECRET_KEY: 'rk_live_fixture_only' };
+  assert.equal(commerceConfig(live).live, true);
+  assert.equal(commerceConfig({ ...fixture, VERCEL_ENV: 'preview' }).live, false);
+  assert.throws(() => commerceConfig({ ...fixture, VERCEL_ENV: 'production' }), ApiError);
+  assert.throws(() => commerceConfig({ ...live, VERCEL_ENV: 'preview' }), ApiError);
+  assert.throws(() => commerceConfig({ ...fixture, TURNSTILE_ALLOWED_HOSTNAMES: 'other.example' }), ApiError);
+  assert.throws(() => commerceConfig({ ...live, SOLTASITE_APP_ORIGIN: 'https://www.soltasite.com' }), ApiError);
+});
