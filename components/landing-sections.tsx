@@ -9,8 +9,8 @@ export function HeroSection() {
 <section className="wrap hero">
 <div className="copy"><div className="eyebrow a a1">Actor websites · Built for you · Live in 5 business days</div>
 <h1 className="a a2">What comes up when casting <span className="mark">Googles you?</span></h1>
-<p className="lead a a3">Your headshot, reel and resume on your own name. Built for you by a person. $499, once.</p>
-<div className="ctas a a4"><ProjectLink /><a className="link" href="#examples">See one finished<span className="ar" aria-hidden="true">→</span></a></div>
+<p className="lead a a3">Your headshot, reel and résumé on your own domain. <Link className="link" href="/actor-website-design">Web design for actors</Link> with hosting included. $499, once.</p>
+<div className="ctas a a4"><ProjectLink /><a className="link" href="#examples">See actor website examples<span className="ar" aria-hidden="true">→</span></a></div>
 <div className="cap a a5 desk">For actors with a rep, and actors looking for one. Reads on a phone in ten seconds.</div>
 <div className="cap a a3 mob">Built for you by a person. Live in 5 business days.</div></div>
 <div className="art" aria-hidden="true"><div className="circ"></div>

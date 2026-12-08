@@ -1,57 +1,103 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
-export const CONSENT_KEY = 'soltasite_consent_v1';
+export const CONSENT_KEY = 'soltasite_consent_v2';
 export const ANALYTICS_STORAGE_KEY = 'soltasite_search_attribution_v1';
 
 type Consent = 'accepted' | 'declined' | null;
 
-function readConsent(): Consent {
-  if (typeof window === 'undefined') return null;
-  const value = window.localStorage.getItem(CONSENT_KEY);
-  return value === 'accepted' || value === 'declined' ? value : null;
+function privacySignal() {
+  return (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
-export function hasAnalyticsConsent(): boolean {
+function readConsent(): Consent {
+  if (typeof window === 'undefined') return null;
+  try {
+    if (privacySignal()) return 'declined';
+    const value = localStorage.getItem(CONSENT_KEY);
+    if (value === 'accepted' || value === 'declined') return value;
+    // A prior refusal stands. The new heatmap needs a fresh opt-in.
+    return localStorage.getItem('soltasite_consent_v1') === 'declined' ? 'declined' : null;
+  } catch { return 'declined'; }
+}
+
+export function hasAnalyticsConsent() {
   return readConsent() === 'accepted';
 }
 
+export function AnalyticsChoices() {
+  return <button type="button" className="analytics-choices" onClick={() => window.dispatchEvent(new Event('soltasite:choices'))}>Analytics choices</button>;
+}
+
 export function CookieConsent() {
-  const [consent, setConsent] = useState<Consent>(null);
-  const [ready, setReady] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    setConsent(readConsent());
-    setReady(true);
+    function sync() {
+      const consent = readConsent();
+      setBlocked(privacySignal());
+      setOpen(!consent);
+      if (consent !== 'accepted') {
+        try { sessionStorage.removeItem(ANALYTICS_STORAGE_KEY); } catch {}
+        window.dispatchEvent(new Event('soltasite:analytics-declined'));
+      }
+    }
+    function show() {
+      trigger.current = document.activeElement as HTMLElement;
+      setEditing(true);
+      setOpen(true);
+      requestAnimationFrame(() => panel.current?.focus());
+    }
+    function storage(event: StorageEvent) {
+      if (event.key === CONSENT_KEY || event.key === null) sync();
+    }
+    sync();
+    window.addEventListener('storage', storage);
+    window.addEventListener('soltasite:choices', show);
+    return () => {
+      window.removeEventListener('storage', storage);
+      window.removeEventListener('soltasite:choices', show);
+    };
   }, []);
 
   function choose(next: Exclude<Consent, null>) {
-    window.localStorage.setItem(CONSENT_KEY, next);
-    if (next === 'declined') {
-      window.sessionStorage.removeItem(ANALYTICS_STORAGE_KEY);
+    const wasEnabled = hasAnalyticsConsent();
+    try {
+      localStorage.setItem(CONSENT_KEY, next);
+      localStorage.removeItem('soltasite_consent_v1');
+    } catch { next = 'declined'; }
+    if (next === 'declined' || !hasAnalyticsConsent()) {
+      try { sessionStorage.removeItem(ANALYTICS_STORAGE_KEY); } catch {}
       window.dispatchEvent(new Event('soltasite:analytics-declined'));
-    } else {
+    } else if (!wasEnabled) {
       window.dispatchEvent(new Event('soltasite:analytics-accepted'));
     }
-    setConsent(next);
+    setOpen(false);
+    setEditing(false);
+    trigger.current?.focus();
   }
 
-  if (!ready || consent) return null;
-
+  if (!open || pathname === '/insights') return null;
   return (
-    <aside className="cookie-consent" role="dialog" aria-live="polite" aria-label="Cookie and analytics choices">
+    <aside ref={panel} tabIndex={-1} className="cookie-consent" role="dialog" aria-label="Cookie and analytics choices">
       <div className="cookie-consent__copy">
-        <strong>Cookies & analytics</strong>
-        <p>
-          We use first-party analytics to understand how people find Solta Site and which pages they use.
-          Declining keeps non-essential analytics storage and tracking off.
-        </p>
+        <strong>Optional analytics</strong>
+        {blocked ? <p>Your browser’s Global Privacy Control signal keeps analytics off.</p> : (
+          <p>May we measure visits, traffic sources, clicks, scroll depth and checkout activity to improve our site? We use session storage and grouped heatmaps. No session recordings. Change your choice in the footer.</p>
+        )}
         <a href="/privacy">Privacy details</a>
+        {editing && !blocked && <p>Analytics are currently {hasAnalyticsConsent() ? 'on' : 'off'}.</p>}
       </div>
       <div className="cookie-consent__actions">
-        <button type="button" className="cookie-consent__decline" onClick={() => choose('declined')}>Decline</button>
-        <button type="button" className="cookie-consent__accept" onClick={() => choose('accepted')}>Accept</button>
+        <button type="button" className="cookie-consent__decline" onClick={() => choose('declined')}>{blocked ? 'Close' : 'Decline'}</button>
+        {!blocked && <button type="button" className="cookie-consent__accept" onClick={() => choose('accepted')}>Accept</button>}
       </div>
     </aside>
   );

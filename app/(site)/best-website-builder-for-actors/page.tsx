@@ -10,8 +10,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/best-website-builder-for-actors',
-  title: 'Best Website Builder for Actors: Wix, Squarespace, Carrd and Web For Actors | Solta Site',
-  description: 'Compare Web For Actors, Squarespace, Wix and Carrd for actor websites. See which builder fits a simple portfolio, a polished brand site, extra business features, or a one-page setup.',
+  title: 'Best Website Builder for Actors? 4 Compared | Solta Site',
+  description: 'Compare Wix, Squarespace, Carrd and Web For Actors for reels, headshots and credits. Try three quick edits before you commit to a subscription.',
   index: true,
 });
 
@@ -53,7 +53,7 @@ export default function BestWebsiteBuilderForActorsPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-04',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-07',
     citation: [
       'https://www.webforactors.com/',
       'https://www.webforactors.com/plans',
@@ -73,7 +73,10 @@ export default function BestWebsiteBuilderForActorsPage() {
             <div>
               <h1>What’s the best website builder for <span className="mark">actors?</span></h1>
               <p>Compare four ways to put your reel, headshots and credits online. Start with the part of your portfolio you’ll update most often.</p>
-              <a className="link" href="#compare-builders">Compare the four builders ↓</a>
+              <div className={styles.actions}>
+                <a className="link" href="#compare-builders">Compare four builders ↓</a>
+                <Link className="link" href="/actor-website-design">Hire an actor website designer for $499 →</Link>
+              </div>
             </div>
             <aside aria-labelledby="preview-test" className={styles.tip}>
               <h2 id="preview-test">Try this before you pay</h2>

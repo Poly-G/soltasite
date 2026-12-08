@@ -8,8 +8,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-builder',
-  title: 'Actor Website Builder vs Done-for-You Design | Solta Site',
-  description: 'Comparing actor website builders? See what DIY builders handle, what they still leave to you, and when a done-for-you actor website makes more sense.',
+  title: 'Actor Website Builder or Designer? Compare Costs | Solta Site',
+  description: 'Compare DIY subscriptions with a $499 actor website built for you. See who edits your reel, handles hosting and updates your headshots after launch.',
   index: true,
 });
 
@@ -135,8 +135,8 @@ export default function ActorWebsiteBuilderPage() {
         <section className="wrap sec" id="service">
           <div style={{ maxWidth: '940px' }}>
             <div className="cap">The Solta Site approach</div>
-            <h2 style={{ paddingTop: '10px' }}>You are not buying access to a builder.</h2>
-            <p className="lead">You are buying the finished actor website. We take your headshots, reel, resume, credits and contact information, design the site around the performer, connect it to your domain and get it live.</p>
+            <h2 style={{ paddingTop: '10px' }}>What your actor website designer handles</h2>
+            <p className="lead">Send us your headshots, reel, résumé, credits and contact details. We design your portfolio, test it on mobile and connect it to your domain.</p>
             <div className="cols2" style={{ marginTop: '36px' }}>
               <div className="card pad dark">
                 <div className="cap">One-time</div>

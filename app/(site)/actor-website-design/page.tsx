@@ -9,8 +9,8 @@ import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = createPageMetadata({
   path: '/actor-website-design',
-  title: 'Web Design for Actors | $499 Actor Portfolio Websites | Solta Site',
-  description: 'See a working actor portfolio and what $499 includes. We design and launch your website with your reel, headshots and résumé within five business days of receiving your materials.',
+  title: 'Web Design for Actors | $499 with Hosting | Solta Site',
+  description: 'Hire an actor website designer to put your reel, headshots and résumé on your own domain. $499 once, with hosting and two updates a year. See a live portfolio.',
   index: true,
 });
 
@@ -20,6 +20,11 @@ export default function ActorWebsiteDesignPage() {
     '@type': 'Service',
     name: 'Actor website design',
     serviceType: 'Website design for actors',
+    offers: {
+      '@type': 'Offer', price: '499', priceCurrency: 'USD',
+      url: `${siteConfig.origin}/actor-website-design#package`,
+      description: 'Website design, hosting and two updates per year. Domain registration and renewal are separate.',
+    },
     provider: { '@id': `${siteConfig.origin}/#organization` },
     areaServed: 'US',
     url: `${siteConfig.origin}/actor-website-design`,
@@ -35,8 +40,9 @@ export default function ActorWebsiteDesignPage() {
           <div className={`wrap ${styles.hero}`}>
             <div>
               <h1>Web design <span className="mark">for actors.</span></h1>
-              <p className={styles.lead}>Your reel, headshots and credits on your own domain. We design and build the site for $499 once, with hosting included.</p>
+              <p className={styles.lead}>Your actor website designer builds around your reel, headshots and credits. Pay $499 once for design and hosting. Your domain is separate.</p>
               <div className={styles.actions}><ProjectLink /><a className="link" href="#package">What’s included ↓</a></div>
+              {process.env.SOLTASITE_COMMERCE_ENABLED !== 'true' && <p className={styles.note}>The inquiry button opens an email draft. Tell us your stage name and what you’d like casting to see first.</p>}
             </div>
             <figure className={styles.project}>
               <Link href="/examples/keshia-sophia-jean" aria-label="Open Keshia Sophia Jean’s portfolio">
@@ -67,7 +73,7 @@ export default function ActorWebsiteDesignPage() {
             <ProjectLink />
           </div>
           <nav aria-label="Actor website guides" className={styles.guides}>
-            <Link className="link" href="/actor-website-examples">See more actor portfolios</Link>
+            <Link className="link" href="/actor-website-examples">Browse actor website examples</Link>
             <Link className="link" href="/actor-website-builder">Compare DIY and done-for-you</Link>
             <Link className="link" href="/actor-website-cost">Compare website costs</Link>
             <Link className="link" href="/do-actors-need-a-website">Do actors need a website?</Link>

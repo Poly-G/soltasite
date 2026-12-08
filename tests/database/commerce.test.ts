@@ -243,3 +243,17 @@ for (const refundFirst of [false, true]) {
     assert.ok(outgoing.rows.every(row => row.status === "cancelled"));
   });
 }
+
+test('UX totals accumulate by device without public read or write access', async () => {
+  await db.exec(`select public.record_soltasite_ux('/', 'phone', '{"cell8":2,"view":1}');
+    select public.record_soltasite_ux('/', 'phone', '{"cell8":1}');
+    select public.record_soltasite_ux('/', 'desktop', '{"cell8":4}');`);
+  const totals = await db.query('select device,total::int as n from public.soltasite_ux_daily where metric=\'cell8\' order by device');
+  assert.deepEqual(totals.rows, [{device:'desktop', n:4}, {device:'phone', n:3}]);
+  for (const role of ['anon','authenticated']) {
+    const privileges = await db.query(`select
+      has_table_privilege($1, 'public.soltasite_ux_daily', 'select') as readable,
+      has_function_privilege($1, 'public.record_soltasite_ux(text,text,jsonb)', 'execute') as writable`, [role]);
+    assert.deepEqual(privileges.rows, [{readable:false, writable:false}]);
+  }
+});

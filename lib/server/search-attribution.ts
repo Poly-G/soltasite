@@ -25,6 +25,8 @@ export async function recordPurchaseAttribution(db: SupabaseClient, requestId: s
     .maybeSingle<SearchEventRow>();
 
   const source = prior.data;
+  // Only a consented checkout event can authorize conversion attribution.
+  if (!source) return;
   const insert = await db.from('soltasite_search_events').insert({
     dedupe_key: `purchase:${requestId}`,
     event_name: 'purchase',
