@@ -69,7 +69,9 @@ export default function ActorWebsiteDesignPage() {
 
         <section className={`wrap ${styles.next}`}>
           <div className={styles.callout}>
-            <div><h2>Ready to build your actor site?</h2><p>Tell us about your work and whether you already have a domain.</p></div>
+            <div><h2>Ready to build your actor site?</h2><p>{process.env.SOLTASITE_COMMERCE_ENABLED === 'true'
+              ? 'Pay $499, then send your materials. We’ll send a private preview within three business days of receiving them.'
+              : 'Tell us about your work and whether you already have a domain.'}</p></div>
             <ProjectLink />
           </div>
           <nav aria-label="Actor website guides" className={styles.guides}>

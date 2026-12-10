@@ -127,3 +127,50 @@ test('received inquiries match locally once per session, separately from payment
   await expect(page.getByLabel('Report data')).toHaveValue('');
   expect(events).toEqual([]);
 });
+
+test('both hero links stay above the analytics choices on first visit', async ({page}) => {
+  await page.goto('/');
+  const banner = page.getByRole('dialog', {name: 'Cookie and analytics choices'});
+  await expect(banner).toBeVisible();
+  for (const [width, height] of [[320,568], [360,640], [360,760], [375,667], [390,844], [1024,768], [1280,720]]) {
+    await page.setViewportSize({width, height});
+    await page.evaluate(() => document.fonts.ready);
+    const links = page.locator('.hero .ctas a');
+    await expect(links).toHaveCount(2);
+    const top = (await banner.boundingBox())!.y;
+    for (const link of await links.all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.y + box.height, `${width} x ${height}`).toBeLessThan(top);
+    }
+  }
+});
+
+test('checkout fits small screens with the verification widget', async ({page}) => {
+  test.skip(process.env.SOLTASITE_COMMERCE_ENABLED !== 'true', 'Requires a checkout-enabled local build');
+  await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.turnstile = {
+      render(host, options) {
+        const widget = document.createElement('div');
+        widget.style.width = options.size === 'compact' ? '150px' : '300px';
+        host.append(widget);
+        return 'test';
+      },
+      remove() {}
+    }`,
+  }));
+  await page.goto('/actor-website-design');
+  await expect(page.getByText(/Pay \$499, then send your materials/, {exact: false})).toBeVisible();
+  await page.getByRole('button', {name:'Decline'}).click();
+  await page.locator('main a[href="/start"]').last().click();
+  await expect(page.locator('[aria-label="Security verification"] > div')).toBeAttached();
+  for (const width of [320,360,375,390,412,430]) {
+    await page.setViewportSize({width, height:740});
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const button = page.locator('form button[type="submit"]');
+    await button.scrollIntoViewIfNeeded();
+    await expect(button).toBeInViewport({ratio:1});
+    expect(await button.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});

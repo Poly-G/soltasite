@@ -7,14 +7,14 @@ import { siteConfig } from "@/lib/site-config";
 export function HeroSection() {
  return (
 <section className="wrap hero">
-<div className="copy"><div className="eyebrow a a1">Actor websites · Built for you · Live in 5 business days</div>
-<h1 className="a a2">What comes up when casting <span className="mark">Googles you?</span></h1>
-<p className="lead a a3">Your headshot, reel and résumé on your own domain. <Link className="link" href="/actor-website-design">Web design for actors</Link> with hosting included. $499, once.</p>
-<div className="ctas a a4"><ProjectLink /><a className="link" href="#examples">See actor website examples<span className="ar" aria-hidden="true">→</span></a></div>
-<div className="cap a a5 desk">For actors with a rep, and actors looking for one. Reads on a phone in ten seconds.</div>
-<div className="cap a a3 mob">Built for you by a person. Live in 5 business days.</div></div>
+<div className="copy"><div className="eyebrow">Actor websites · Built for you · Live in 5 business days</div>
+<h1>What comes up when casting <span className="mark">Googles you?</span></h1>
+<p className="lead">Your headshot, reel and résumé on your own domain. <Link className="link" href="/actor-website-design">Web design for actors</Link> with hosting included. $499, once.</p>
+<div className="ctas"><ProjectLink /><a className="link" href="#examples">See actor website examples<span className="ar" aria-hidden="true">→</span></a></div>
+<div className="cap desk">For actors with a rep, and actors looking for one. Reads on a phone in ten seconds.</div>
+<div className="cap mob">Built for you by a person. Live in 5 business days.</div></div>
 <div className="art" aria-hidden="true"><div className="circ"></div>
-<div className="devwrap a a2"><div className="dev"><Image width={900} height={1348} sizes="(max-width: 860px) 85vw, 350px" preload src="/assets/img/keshia-jean.jpg" alt="Keshia Jean, actor, shown in a Solta Site portfolio preview" /><div className="in"><div className="nm">Keshia Jean</div><div className="mt">Film and TV · Los Angeles · Las Vegas</div><div className="reel"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"></path></svg> Watch reel · 1:40</div><div className="r"><span>Resume</span><span>PDF</span></div><div className="r"><span>Seeking representation</span><span>Contact form</span></div><div className="lk">IMDb · Actors Access · Instagram</div></div></div></div>
+<div className="devwrap"><div className="dev"><Image width={900} height={1348} sizes="(max-width: 860px) 85vw, 350px" preload src="/assets/img/keshia-jean.jpg" alt="Keshia Jean, actor, shown in a Solta Site portfolio preview" /><div className="in"><div className="nm">Keshia Jean</div><div className="mt">Film and TV · Los Angeles · Las Vegas</div><div className="reel"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"></path></svg> Watch reel · 1:40</div><div className="r"><span>Resume</span><span>PDF</span></div><div className="r"><span>Seeking representation</span><span>Contact form</span></div><div className="lk">IMDb · Actors Access · Instagram</div></div></div></div>
 <div className="float g a4"><span><span style={{"fontSize": "12px", "color": "var(--grey)"}}>Google<br /><b>Keshia Jean, actor</b><small>keshiajean.com</small></span></span></div>
 <div className="float dk rw a5"><span><span className="chk"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="#111318" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"></path></svg></span><span>Reel watched</span></span></div>
 <div className="float af a6"><span><span className="chk"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.5 2.5 4.5-5" fill="none" stroke="#111318" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"></path></svg></span><span>Agent form sent</span></span></div></div>

@@ -109,7 +109,7 @@
 .solta-site .examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .solta-site .ex{display:flex;flex-direction:column;gap:20px;transition:transform .3s var(--ease)}
 .solta-site .ex:hover{transform:translateY(-6px)}
-.solta-site .ex .tile{background:var(--cream);border-radius:24px;padding:32px 20px;height:296px;display:flex;justify-content:center;align-items:center}
+.solta-site .ex .tile{content-visibility:auto;background:var(--cream);border-radius:24px;padding:32px 20px;height:296px;display:flex;justify-content:center;align-items:center}
 .solta-site .ex h3{min-height:56px}
 .solta-site .ex .cap{font-size:16px;padding-top:4px;min-height:52px}
 .solta-site .ex .link{display:inline-block;padding-top:10px}
@@ -229,8 +229,8 @@
 @keyframes sweep{from{background-size:0% 100%}to{background-size:100% 100%}}
 @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @keyframes grow{from{transform:scale(.5)}to{transform:scale(1)}}
-.solta-site .a{animation:up .7s var(--ease) both}
-.solta-site .a1{animation-delay:.05s}.solta-site .a2{animation-delay:.18s}.solta-site .a3{animation-delay:.3s}.solta-site .a4{animation-delay:.42s}.solta-site .a5{animation-delay:.55s}.solta-site .a6{animation-delay:.7s}
+.solta-site .hero .devwrap{animation:up .7s var(--ease) .18s both}
+.solta-site .a4{animation-delay:.42s}.solta-site .a5{animation-delay:.55s}.solta-site .a6{animation-delay:.7s}
 .solta-site .art .circ{transform-origin:70% 70%;animation:grow .9s var(--ease) .2s both}
 .solta-site .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .solta-site .rv.in{opacity:1;transform:none}
@@ -241,6 +241,19 @@
   .solta-site .rv{opacity:1;transform:none}
 }
 
+
+@media (min-width:861px) and (max-width:1150px){
+  .solta-site .hero{grid-template-columns:1fr 46%;gap:20px;padding-top:30px;align-items:start}
+  .solta-site .hero .copy{gap:18px}
+  .solta-site .hero h1{font-size:clamp(44px,5vw,56px)}
+  .solta-site .hero .ctas{flex-wrap:wrap;gap:14px}
+  .solta-site .hero .art{transform:scale(.69);transform-origin:top left;height:460px}
+}
+@media (min-width:1151px) and (max-height:830px){
+  .solta-site .hero{padding-top:24px;align-items:start}
+  .solta-site .hero .copy{gap:18px}
+  .solta-site .hero h1{font-size:56px}
+}
 
 /* ---------- phone ---------- */
 @media (max-width:860px){
@@ -321,12 +334,20 @@
   .solta-site .form-foot .btn{width:100%}
   .solta-site .look:has(#c-custom:checked) .cust.color{display:flex;flex-direction:column;gap:8px}
   /* pay */
-  .solta-site .pay{grid-template-columns:1fr;grid-template-areas:"a" "b" "c";gap:24px;padding-top:28px;padding-bottom:44px}
+  .solta-site .pay{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c";gap:24px;padding-top:28px;padding-bottom:44px}
   .solta-site .pay h1{font-size:38px}
+  .solta-site .paycard .btn{white-space:normal}
   .solta-site .summ{padding:22px 20px}
   .solta-site .summ h3{font-size:20px}
   .solta-site .summ .disp{font-size:30px}
   .solta-site .paycard{padding:24px 20px;gap:16px}
+}
+@media (max-width:860px) and (max-height:700px){
+  .solta-site .hero{padding-top:14px}
+  .solta-site .hero .copy,.solta-site .hero .ctas{gap:10px}
+  .solta-site .hero h1{font-size:clamp(32px,10vw,40px)}
+  .solta-site .hero .lead{font-size:16px;line-height:1.4}
+  .solta-site .hero .ctas .btn{padding-block:13px}
 }
 @media (max-width:400px){
   .solta-site .nav .logo{font-size:22px}

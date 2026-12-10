@@ -88,11 +88,10 @@ export function CookieConsent() {
   return (
     <aside ref={panel} tabIndex={-1} className="cookie-consent" role="dialog" aria-label="Cookie and analytics choices">
       <div className="cookie-consent__copy">
-        <strong>Optional analytics</strong>
+        <strong>Optional analytics</strong> <a href="/privacy">Privacy details</a>
         {blocked ? <p>Your browser’s Global Privacy Control signal keeps analytics off.</p> : (
-          <p>May we measure visits, traffic sources, clicks, scroll depth and checkout activity to improve our site? We use session storage and grouped heatmaps. No session recordings. Change your choice in the footer.</p>
+          <p>Allow session storage for visits, referrals, checkout and grouped click and scroll heatmaps? No recordings.</p>
         )}
-        <a href="/privacy">Privacy details</a>
         {editing && !blocked && <p>Analytics are currently {hasAnalyticsConsent() ? 'on' : 'off'}.</p>}
       </div>
       <div className="cookie-consent__actions">

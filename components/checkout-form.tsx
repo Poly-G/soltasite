@@ -60,7 +60,7 @@ export function CheckoutForm() {
     <Turnstile key={challenge} siteKey={siteKey} onToken={onVerification} action="checkout" />
     {!siteKey ? <p className="form-notice" role="status">Online checkout is being set up. You can email us with any questions.</p> : null}
     {error ? <p className="form-error" role="alert">{error}</p> : null}
-    <button className="btn full !px-7 !py-[19px] !text-lg" type="submit" disabled={busy} aria-describedby="checkout-help">{busy ? 'Opening secure checkout…' : 'Continue to payment · $499'} <span className="ar" aria-hidden="true">→</span></button>
+    <button className="btn full !px-3 !py-[19px] !text-base" type="submit" disabled={busy} aria-describedby="checkout-help">{busy ? 'Opening secure checkout…' : 'Continue to Stripe · $499'} <span className="ar" aria-hidden="true">→</span></button>
     <div className="cap" id="checkout-help">Secure payment by Stripe. Your payment details stay with Stripe.</div>
     <div className="cap border-t border-ink/10 pt-4">If it’s still not right after two rounds of changes, we refund you.</div>
     <div className="cap">Questions first? Email <a href={`mailto:${siteConfig.contactEmail}`} className="underline">{siteConfig.contactEmail}</a>.</div>
