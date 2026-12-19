@@ -48,7 +48,7 @@ export default function ActorWebsiteChecklistPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-10-31',
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-19',
     citation: ["https://actorsaccess.com/","https://support.castingnetworks.com/en/articles/11240193","https://help.imdb.com/article/imdbpro/industry-research/name-title-company-pages-faq/GLY9HY48QGA9F5QC"],
   };
 
@@ -152,13 +152,14 @@ export default function ActorWebsiteChecklistPage() {
         <section className="band" id="five-minute-portfolio-check">
           <div className="wrap sec">
             <h2>A five-minute portfolio check for acting class</h2>
-            <p className="lead" style={{ marginBlock: '16px' }}>Trade phones with a classmate, open each other’s portfolio, and try the following without asking the actor where to tap.</p>
+            <p className="lead" style={{ marginBlock: '16px' }}>Work in pairs. One person opens a portfolio on their phone while the other watches silently. If you don’t have a site yet, use <Link className="link" href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s portfolio</Link>.</p>
             <ol style={{ listStyle: 'decimal', paddingLeft: '1.5em', lineHeight: 1.7 }}>
               <li><strong>First minute.</strong> Find the actor’s name and current headshot. Is this the person you expected?</li>
-              <li><strong>Next two minutes.</strong> Play one scene, then find one credit. Name the production and the role.</li>
+              <li><strong>Next two minutes.</strong> Play one scene and name a role and production. No reel yet? Find a credit or training entry and tell your partner what you learned.</li>
               <li><strong>Fourth minute.</strong> Find the contact you would use for a casting inquiry. Stop before sending anything.</li>
               <li><strong>Last minute.</strong> Show your partner the first place you got stuck. Choose one change and try that step again.</li>
             </ol>
+            <p className="p" style={{ marginTop: 16 }}><a className="link" href="/assets/files/actor-portfolio-phone-check.pdf">Download the one-page class worksheet (PDF)</a></p>
           </div>
         </section>
 

@@ -53,7 +53,7 @@ export default function BestWebsiteBuilderForActorsPage() {
     author: { '@id': `${siteConfig.origin}/#organization` },
     image: `${siteConfig.origin}/opengraph-image`,
     datePublished: '2026-11-04',
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-19',
     citation: [
       'https://www.webforactors.com/',
       'https://www.webforactors.com/plans',
@@ -76,6 +76,7 @@ export default function BestWebsiteBuilderForActorsPage() {
               <div className={styles.actions}>
                 <a className="link" href="#compare-builders">Compare four builders ↓</a>
                 <a className="link" href="#alternatives">Switching from Wix or Squarespace? ↓</a>
+                <a className="link" href="#carrd-example">See the Carrd mobile example ↓</a>
                 <Link className="link" href="/actor-website-design">Hire an actor website designer for $499 →</Link>
               </div>
             </div>
@@ -128,6 +129,24 @@ export default function BestWebsiteBuilderForActorsPage() {
           <p className={styles.check}><strong>Before you cancel your old plan,</strong> save your original photos and résumé, check who manages your domain and email, and open the links on your casting profiles. Test those same links on your phone after the move.</p>
           <Link className="link" href="/actor-website-cost#compare">Compare two years of fees with a $499 build →</Link>
         </section>
+        <section id="carrd-example" aria-labelledby="carrd-example-title" className={`wrap ${styles.switching}`}>
+          <h2 id="carrd-example-title">From an actor portfolio to a one-page Carrd site</h2>
+          <div className={styles.caseStudy}>
+            <div>
+              <p>We rebuilt part of <Link className="link" href="/examples/keshia-sophia-jean">Keshia Sophia Jean’s portfolio</Link> in Carrd’s free editor. We started with a blank page, her theatrical headshot and the same two links she shares with casting.</p>
+              <ol>
+                <li><strong>Headshot.</strong> We uploaded the original photo and widened Carrd’s crop to keep her hair and shoulders in frame.</li>
+                <li><strong>Reel.</strong> We copied her YouTube link into the text “Watch my reel.” This layout opens the video on YouTube. If you want visitors to stay on the page, try Carrd’s Video element instead.</li>
+                <li><strong>Résumé.</strong> We linked “View my résumé” to her existing Actors Access résumé. She can update her credits there without retyping them in Carrd.</li>
+              </ol>
+              <p><strong>What would switching cost?</strong> This mobile preview cost $0. To use your own domain, Carrd lists Pro Standard at $19 per year, plus whatever your registrar charges. Keep your current site and email running while you test the new page.</p>
+            </div>
+            <figure>
+              <Image src="/assets/img/carrd-actor-mobile.jpg" width={388} height={653} sizes="(max-width: 480px) 80vw, 270px" alt="Carrd mobile preview with Keshia’s reel and résumé links above her theatrical headshot" />
+              <figcaption>Our December 19 test in Carrd’s mobile preview. Both links fit above the portrait.</figcaption>
+            </figure>
+          </div>
+        </section>
         <section className="band">
           <div className={`wrap ${styles.service}`}>
             <div>
@@ -155,7 +174,7 @@ export default function BestWebsiteBuilderForActorsPage() {
           </div>
         </nav>
 
-        <SourceList reviewed="December 7, 2026" sources={[
+        <SourceList reviewed="December 19, 2026" sources={[
           { name: 'Web For Actors', href: 'https://www.webforactors.com/', note: 'Actor-specific website builder that imports credits, headshots and reels and offers a free starter site.' },
           { name: 'Web For Actors premium plans', href: 'https://www.webforactors.com/plans', note: 'Documents custom-domain, email and paid-plan features.' },
           { name: 'Squarespace portfolio websites', href: 'https://support.squarespace.com/hc/en-us/articles/210295778-Building-a-portfolio-site', note: 'Squarespace explains how to organize projects and images in a portfolio.' },

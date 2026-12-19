@@ -55,7 +55,7 @@ export default function ActorWebsiteCostPage() {
             {[
               { name: 'DIY builder', price: '$360 or $600', work: 'Choose a template, resize photos, embed your reel and maintain the site yourself.', ongoing: 'Multiply your own monthly quote by 24. Check the renewal rate if the first year is discounted.' },
               { name: 'Custom designer', price: 'By quote', work: 'Brief the designer and review the work. Ask how many revisions the quote includes.', ongoing: 'Check the quote for hosting, maintenance and future edits.' },
-              { name: 'Solta Site', price: '$499 once', work: 'Send your headshots, reel, résumé and credits. We build the site and you review it.', ongoing: 'Hosting and two updates a year included. Pay for your domain separately.' },
+              { name: 'Solta Site', price: '$499 once', work: 'Send your headshots, résumé and credits, plus a reel if you have one. We build the site and you review it.', ongoing: 'Hosting and two updates a year included. Pay for your domain separately.' },
             ].map(option => (
               <article key={option.name} className={styles.option}>
                 <h3>{option.name}</h3><p className={styles.price}>{option.price}</p>
@@ -84,7 +84,7 @@ export default function ActorWebsiteCostPage() {
               <Link href="/actor-website-vs-linktree">Actor website vs. Linktree</Link>
             </nav>
           </div>
-          <div className={styles.contact}><h2>Want us to build it?</h2><p>Pay $499 once, then send your headshots, résumé and reel. We’ll build the site and send you a preview for feedback.</p><div className={styles.actions}><ProjectLink /><Link className="link" href="/actor-website-examples">See actor portfolios</Link></div></div>
+          <div className={styles.contact}><h2>Want us to build it?</h2><p>Pay $499 once and start with your headshots and résumé. If you launch without a reel, email us your first reel when it’s ready. We’ll add it at no charge.</p><div className={styles.actions}><ProjectLink /><Link className="link" href="/actor-website-examples">See actor portfolios</Link></div></div>
         </section>
       </main>
       <SiteFooter />

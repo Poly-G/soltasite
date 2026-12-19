@@ -47,3 +47,19 @@
 .switching p { line-height: 1.6; color: var(--grey); }
 .switching .check { padding: 20px 24px; background: var(--cream); color: var(--ink); border-radius: 14px; margin: 24px 0 18px; }
 .switching a { display: inline-block; max-width: 100%; white-space: normal; }
+
+.caseStudy {
+  display: grid;
+  grid-template-columns: minmax(0, 64ch) minmax(180px, 270px);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 24px;
+}
+.caseStudy ol { list-style: decimal; padding-left: 1.4em; margin: 20px 0; }
+.caseStudy li { line-height: 1.6; margin-bottom: 10px; }
+.caseStudy figure { margin: 0; max-width: 270px; }
+.caseStudy img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.caseStudy figcaption { margin-top: 10px; color: var(--grey); line-height: 1.5; }
+@media (max-width: 760px) {
+  .caseStudy { grid-template-columns: minmax(0, 1fr); }
+}

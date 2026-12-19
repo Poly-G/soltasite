@@ -56,14 +56,15 @@ export default function ActorWebsiteDesignPage() {
         <section id="package" className={`wrap ${styles.package}`}>
           <div>
             <h2>What’s included in the $499?</h2>
-            <p className={styles.lead}>Send your headshots, reel link, résumé, credits and preferred contact details. We handle the layout, mobile testing and launch.</p>
+            <p className={styles.lead}>Send your headshots, résumé, credits and preferred contact details. Include a reel link if you have one. We handle the layout, mobile testing and launch.</p>
             <Link className="link" href="/what-to-put-on-an-actor-website">See the materials checklist →</Link>
           </div>
           <dl className={styles.terms}>
             <dt>Design, build and hosting</dt><dd>One payment covers the build and hosting. We put the site live within five business days after we receive your materials.</dd>
             <dt>Your domain</dt><dd>You own it and pay registration and renewal separately. We connect your current domain or help you set up a new one.</dd>
             <dt>Two rounds of revisions</dt><dd>Review your site before launch and send your changes together in each round.</dd>
-            <dt>Updates after launch</dt><dd>Email <a className="link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> for new headshots, a reel or a representation change. Two updates per year are included. Additional updates are $29 each.</dd>
+            <dt>Can I start without a reel?</dt><dd>Yes. We can launch with your headshots and résumé. Email us the link when your first reel is ready and we’ll add it at no charge.</dd>
+            <dt>Updates after launch</dt><dd>Email <a className="link" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> to replace headshots, swap an existing reel or change your representation details. Two updates per year are included. Additional updates are $29 each.</dd>
           </dl>
         </section>
 
